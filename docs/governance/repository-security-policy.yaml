@@ -131,12 +131,13 @@
   },
   "host_deployment_environment": {
     "name": "docs-prysai-production",
-    "observed_at": "2026-08-30",
-    "required_reviewers": ["uuzzrm"],
+    "observed_at": "2026-12-11",
+    "publication_mode": "automatic_after_main_checks",
+    "required_reviewers": [],
     "can_admins_bypass": false,
     "deployment_branch_policy": "custom",
     "allowed_branches": ["main"],
-    "evidence_limit": "Live GitHub API verification on 2026-08-30 observed a required uuzzrm reviewer, can_admins_bypass=false, and a custom branch policy whose only allowed branch is main. This is host-side evidence and may drift independently of repository files."
+    "evidence_limit": "The owner authorized automatic publication of reviewed main commits on 2026-12-11. Main retains required PR review, signed commits, strict required checks, and no bypass actors. The workflow additionally waits for successful quality/security push runs on the exact current main SHA and rechecks before each mutation. Host environment settings must be verified independently."
   },
   "host_security_controls": {
     "observed_at": "2026-08-30",

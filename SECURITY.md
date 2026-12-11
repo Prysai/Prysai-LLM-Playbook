@@ -15,9 +15,17 @@ As rechecked on 2026-08-30, GitHub Secret Scanning and push protection are
 enabled for this public repository, Actions SHA pinning is required, and the
 active repository Ruleset has an empty bypass-actor list. GitHub non-provider
 pattern scanning remains disabled, so the repository-local detector is still
-required. The `docs-prysai-production` environment requires reviewer `uuzzrm`
-and permits only the `main` deployment branch. These controls do not turn a
-passing workflow into a security certification.
+required.
+
+As rechecked on 2026-12-11, the active Ruleset still requires PR approval,
+signed commits, and strict required checks with no bypass actors. The owner
+authorized automatic Docs publication after reviewed merges to `main`.
+`docs-prysai-production` permits only that branch, has no second required
+reviewer, and retains `can_admins_bypass=false`. The publication workflow
+change in [ADR-0054](docs/adr/0054-automatic-reviewed-main-publication.md)
+adds exact-current-main quality/security checks before mutation and byte
+comparisons after publication. Host settings and workflow execution must be
+verified separately; these controls are not a security certification.
 
 ## Report a vulnerability privately
 
