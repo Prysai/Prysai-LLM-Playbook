@@ -28,7 +28,7 @@ class RedirectingHandler(QuietHandler):
     def do_GET(self) -> None:
         if not self.path.startswith("/mirror/"):
             self.send_response(302)
-            self.send_header("Location", "/mirror" + self.path)
+            self.send_header("Location", "/mirror/index.html")
             self.end_headers()
             return
         self.path = self.path.removeprefix("/mirror")
