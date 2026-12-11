@@ -1,4 +1,4 @@
-<!-- content_id: chapter-06-model-selection | locale: EN | language: en | default_locale: EN | translation_status: source | source_revision: worktree-2026-08-11 -->
+<!-- content_id: chapter-06-model-selection | locale: EN | language: en | default_locale: EN | translation_status: source | source_revision: 2026-12-11-maintenance-refresh -->
 
 # Chapter 6: Model Choice Is Not Model Worship
 
@@ -112,14 +112,26 @@ not leave usable evidence. It is safer than filling the form with a guess.
 
 ### Product positioning is a starting hypothesis
 
-At the 2026-08-11 source check, the official Codex models page describes the
-recommended GPT-5.6 choices broadly like this:
+The 2026-12-11 source check found changed recommendations and retirement
+notices. The official page now positions these choices as follows:
 
 | Official positioning | A reasonable starting hypothesis | What still needs testing |
 |---|---|---|
-| Sol: complex, open-ended work with extra analysis and polish | Try it when ambiguity, judgment, or high-value review dominates | First-pass rate, duration, cost, stability, and tool behavior on your task set |
-| Terra: pragmatic everyday workhorse | Try it for ordinary work that needs strong reasoning and tool use | Whether it clears your acceptance threshold under your actual constraints |
-| Luna: clear, repeatable, high-volume work | Try it for extraction, classification, transformation, and structured summaries | Whether its result remains acceptable after context, provider, effort, and review costs are included |
+| GPT-6.3 Astra: demanding work across code, apps, and research | Try it when sustained reasoning or difficult judgment dominates and your client offers it | First-pass rate, duration, cost, stability, and tool behavior on your task set |
+| GPT-6.2 Sol: everyday work | Try it for code edits, drafts, and plans drawn from several sources | Whether it clears your acceptance threshold under your actual constraints |
+| GPT-6.1 Terra: writing and visual work | Try it for communication or interpreting visual material on a supported surface | Source fidelity, visual accuracy, and the review effort needed |
+| Luna: focused, repeatable work | Try it for extraction, classification, transformation, and structured summaries | Whether its result remains acceptable after context, provider, effort, and review costs are included |
+
+These are dated descriptions, not a promise that every account or client offers
+each model. The August GPT-5.6 positioning is retained in the historical
+research record. The current page says GPT-5.6 Sol and Terra left the picker
+for most users on December 2, 2026, with affected threads scheduled to switch
+on their next message starting December 23. It lists Daybreak Blue and UAE
+inference-residency exceptions. It also distinguishes GPT-5.5's October 14
+retirement with ChatGPT sign-in from unaffected API-key sessions. Before
+reusing an old candidate card, check its authentication, saved model ID,
+client availability, and the [dated retirement source record](../../docs/research/codex-maintenance-source-recheck-2026-12-11.md).
+Do not treat an automatic replacement as a comparable completed run.
 
 These are product descriptions, not Playbook benchmark results. The official
 page also warns that higher reasoning effort can improve complex work while
@@ -145,8 +157,10 @@ If any core member changes, either compare a different workflow or mark the
 run `not_comparable` and rerun both sides under the new contract.
 
 The official documentation describes a shared `config.toml` route for local
-desktop, CLI, and IDE defaults, while Cloud chats have a different default-model
-boundary. A config file is only configuration evidence. Read back the effective
+desktop, CLI, and IDE defaults. Check model selection on the actual Cloud
+surface; the August blanket restriction on changing a Cloud chat's model is
+not supported by the page checked in December. A config file is only
+configuration evidence. Read back the effective
 provider and model, then make a harmless request before treating the tuple as
 active.
 
@@ -355,7 +369,7 @@ for evaluation evidence.
 
 | Fact or method boundary | Source | Accessed | Applies to | Owner / next review |
 |---|---|---:|---|---|
-| Official model positioning, reasoning guidance, local defaults, Cloud model boundary, and deprecation notices | [Codex models](https://learn.chatgpt.com/docs/models.md) | 2026-08-11 | The official documentation at the access date; not account-level proof or a benchmark | `facts-maintainer` / 2026-09-11 |
+| Official model positioning, reasoning guidance, local defaults, and retirement notices | [Codex models](https://learn.chatgpt.com/docs/models.md) and [dated recheck](../../docs/research/codex-maintenance-source-recheck-2026-12-11.md) | 2026-12-11 | The official documentation at the access date; not account-level proof or a benchmark | `facts-maintainer` / 2027-01-11 |
 | CLI surface and local repository workflow | [Codex CLI](https://learn.chatgpt.com/docs/cli.md) | 2026-08-11 | Official CLI documentation; not this session’s effective configuration | `facts-maintainer` / 2026-09-11 |
 | Cloud environment, setup, logs, and review boundaries | [Codex Cloud](https://learn.chatgpt.com/docs/cloud.md) | 2026-08-11 | Official Cloud documentation; setup is not agent-stage completion | `facts-maintainer` / 2026-09-11 |
 | Public model/provider, capacity, and long-wait symptoms | [Field problem record](../../docs/research/codex-model-selection-official-facts-2026-08-11.md) | 2026-08-11 | User reports and project guidance; no local reproduction or official root-cause claim | `curriculum-maintainer` / 2026-09-11 |

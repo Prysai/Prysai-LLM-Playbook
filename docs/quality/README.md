@@ -6,9 +6,10 @@ the project can honestly claim.
 ## Start here
 
 - [Skill quality standard](skill-quality-standard.md)
+- [December documentation maintenance audit](maintenance-content-audit-2026-12-11.md) — scoped source corrections, overdue-review inventory, and remaining evidence boundaries
 - [Evaluation framework](evaluation-framework.md)
 - [Current-state review](current-state-review-2026-08-09.md)
-- [Current public baseline and maintenance review](public-baseline-and-maintenance-review-2026-09-10.md) — refreshed public `main` evidence and explicit remaining blockers
+- [September public baseline and maintenance review](public-baseline-and-maintenance-review-2026-09-10.md) — historical public `main` evidence and remaining blockers at that date
 - [Public baseline and maintenance review](public-baseline-and-maintenance-review-2026-09-09.md) — public `main`, local/worktree boundary, named checks, artifact evidence, and separate host observations
 - [Current adversarial and visual review](adversarial-current-state-and-visual-review-2026-08-15.md) — a current worst-case review of learner evidence, model-evaluation evidence, release operations, scope boundaries, mobile rendering, direct-link behavior, and one candidate search-discovery gap
 - [Model-output integrity adversarial addendum](adversarial-model-output-integrity-addendum-2026-08-15.md) — updates the model-evidence finding after the v1 capture defect, preserves the no-new-Skill decision, and separates real output collection from an eligible comparative study

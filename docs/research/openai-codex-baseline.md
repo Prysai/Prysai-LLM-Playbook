@@ -1,5 +1,11 @@
 # OpenAI Codex 官方事实基线
 
+> Historical source record: the original August access dates are retained.
+> The [2026-12-11 source recheck](codex-maintenance-source-recheck-2026-12-11.md)
+> supersedes the old model recommendations and blanket Cloud restriction.
+> Current Cloud credential handling must be checked separately from Legacy
+> Cloud. Unrechecked entries below are not a current product guarantee.
+
 **基线日期：** 2026-08-09
 **内容状态：** `candidate`
 **用途：** 为本项目的术语、章节和更新审查提供有日期的官方事实入口；不替代当前产品文档，也不代表某个账户已经获得对应能力。
@@ -22,7 +28,7 @@ checked_at: "2026-08-09"
 applies_to: "Codex 模型指南；工作面、账户和 API 的实际可用性需单独确认"
 owner: "facts-maintainer"
 next_review: "2026-09-09"
-claim_status: "current"
+claim_status: "stale"
 ```
 
 ```yaml

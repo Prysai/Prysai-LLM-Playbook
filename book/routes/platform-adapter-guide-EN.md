@@ -1,4 +1,4 @@
-<!-- content_id: platform-adapter-guide-route | locale: EN | language: en | default_locale: EN | translation_status: source | source_revision: 2026-09-08-platform-encyclopedia-v14 -->
+<!-- content_id: platform-adapter-guide-route | locale: EN | language: en | default_locale: EN | translation_status: source | source_revision: 2026-12-11-maintenance-refresh -->
 
 # LLM platforms and clients: a practical encyclopedia for choosing, installing, and using the right surface
 
@@ -22,7 +22,7 @@ The page is not a product ranking. It does not promise that every account,
 operating system, region, plan, or feature is available to every reader.
 
 The route keeps the transferable method from the
-[Universal Core Foundations route](universal-core-foundations-EN.md) in view:
+[five-unit LLM Foundation Core](llm-foundation-core-v1-EN.md) in view:
 define the task, limit the authority, inspect the result, and keep the evidence.
 Commands, plans, availability, and client support change. The linked source
 receipts record the official documentation they checked and the date of the
@@ -127,7 +127,7 @@ support, what a reader can safely check, and what remains unverified.
 ## Find your route
 
 If you are new to LLMs, read the
-[Universal Core Foundations route](universal-core-foundations-EN.md) first. It
+[five-unit LLM Foundation Core](llm-foundation-core-v1-EN.md) first. It
 teaches the model boundary and the check-before-trust habit before any product
 setup. If you already know that foundation, use this table to jump to the
 relevant part of the guide. You do not need to install every client.
@@ -181,7 +181,7 @@ take place. This is the distinction that makes a setup reproducible.
 | [Gemini](https://gemini.google.com/) | Web, mobile, Gemini CLI, and IDE integrations | Vendor chat service, local terminal/editor, or the IDE's integration surface | Start with text-only chat; use the CLI only when a terminal is needed | Web/mobile, CLI, and IDE context are different surfaces |
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/README.md) | Web UI and documented CLI/profile surfaces | A local Node process and the selected local workspace | Launch the Web UI against a disposable workspace | Harness is not the DeepSeek chat product or a general safety guarantee |
 | [Grok](https://docs.x.ai/grok/overview) | Web and mobile chat | xAI's consumer assistant service | Ask, draft, or compare supplied text | Grok Bot and Grok Build |
-| [Grok Bot](https://docs.x.ai/grok-bot/get-started) | Desktop app for macOS, Windows, and Linux; companion app for iOS and Android | A persistent cloud computer accessed through the client | Draft a checklist or summarize a public page | Grok chat and Grok Build |
+| [Grok Bot](https://docs.grok.com/grok-bot/get-started) | Desktop app for macOS, Windows, and Linux; companion app for iOS and Android | A persistent cloud computer accessed through the client | Draft a checklist or summarize a public page | Grok chat and Grok Build |
 | [Grok Build](https://docs.x.ai/build/overview) | Terminal TUI, headless CLI, and ACP | A local terminal or editor integration | Inspect a disposable project before requesting a change | Grok Bot's hosted computer |
 
 The three Grok rows are intentionally separate. The terminal inside a Grok
@@ -685,18 +685,21 @@ Use **Grok Bot** when you want the documented experience of working with a
 teammate on a persistent cloud computer, rather than a local terminal coding
 agent. Before downloading,
 check the current getting-started page for account eligibility and storage
-requirements. The page currently says that Grok Bot needs an eligible plan and
-cloud data storage, and that accounts using Legacy Privacy Mode need a supported
-Cursor data setting before Grok Bot can start. These are account preconditions
-reported by the current page, not a promise that the product is available to
-every reader.
+requirements. At the 2026-12-11 check, the page uses Grok Build sign-in and
+requires eligible access and cloud data storage. A Grok account link is the
+route for supported SuperGrok or X Premium+ subscriptions; other account and
+SSO paths differ. Users of
+**Privacy Mode (Legacy)** must switch to **Privacy Mode**; a team administrator
+may need to change the team setting. Check those account preconditions in the
+[dated source recheck](../../docs/research/platform-source-recheck-2026-12-11.md)
+and the current guide before assuming the product is available to you.
 
-1. Open the official [Grok Bot getting-started guide](https://docs.x.ai/grok-bot/get-started)
+1. Open the official [Grok Bot getting-started guide](https://docs.grok.com/grok-bot/get-started)
    and check the account and privacy prerequisites shown there.
 2. Download the package for the computer you actually have: on macOS choose
    Apple silicon or Intel; on Windows choose x64 or Arm64; on Linux choose the
    package format and architecture documented for your distribution.
-3. Open the app and choose **Get started**. Complete authentication in the
+3. Open the app and choose **Sign in**. Complete authentication in the
    browser window, then return to the app. On a phone, use the official iOS or
    Android companion route; it connects to the same documented Bot and hosted
    computer, but some management remains desktop-only.
@@ -707,7 +710,7 @@ every reader.
 For passwords, two-factor codes, CAPTCHAs, and payment confirmations, use the
 documented takeover flow rather than putting the secret in chat. Do not claim a
 specific plan, download, or feature is available to your account until you can
-check it yourself. See the [official approvals and privacy guidance](https://docs.x.ai/grok-bot/approvals-security-and-privacy).
+check it yourself. See the [official approvals and privacy guidance](https://docs.grok.com/grok-bot/approvals-security-and-privacy).
 
 ### Grok Build: a separate terminal coding agent
 
@@ -970,8 +973,9 @@ Its official repository calls it a developer-preview agent harness and says it
 has not received a security audit. Use it only in a controlled workspace with
 no secrets or irreplaceable files.
 
-For the official npm Web entry, open a terminal on the machine you intend to
-use and run:
+For the official npm Web entry, first confirm that the intended machine meets
+the selected package's Node.js requirement (`>=24.9.0` for the version checked
+on 2026-12-11). Then open a terminal on that machine and run:
 
 ```sh
 npx @deepseek-ai/dsh web
@@ -983,13 +987,15 @@ behaviour for every profile, plugin, or configuration on Windows and macOS.
 Treat a launch on either system as a controlled local observation until you
 have checked the exact profile and recorded the result in a receipt.
 
-When checked on 2026-09-08, the npm registry's `latest` tag pointed to
-`0.1.2-rc.1`. The unpinned command follows the tag resolved at execution time;
+When checked on 2026-12-11, the npm registry's `latest` tag pointed to
+`0.2.2-rc.5`, whose published `engines.node` requires `>=24.9.0`.
+Check this prerequisite before running `npx`. The unpinned command follows
+the tag resolved at execution time;
 record the version that `npx` actually selects. For a repeatable snapshot of
 that observation, pin the package explicitly:
 
 ```sh
-npx @deepseek-ai/dsh@0.1.2-rc.1 web --no-open
+npx @deepseek-ai/dsh@0.2.2-rc.5 web --no-open
 ```
 
 The pinned command is a reproducibility aid, not a claim that this project ran
@@ -1010,10 +1016,12 @@ npm --version
 npx --version
 ```
 
-The published npm entry only requires the Node.js prerequisite stated by the
-official README. The source checkout has a separate Node and pnpm requirement;
-do not apply that source constraint to the published package without checking
-the package metadata.
+Use the selected package version's published `engines` as well as its README
+to check the Node.js prerequisite. The source checkout has a separate Node and
+pnpm requirement; inspect its current metadata before using that route. The
+[December source recheck](../../docs/research/platform-source-recheck-2026-12-11.md)
+records the observed package version and runtime requirement; neither command
+was executed for that review.
 
 After the Web UI opens, follow the documented order: open **Settings → Models**
 and configure an authorized DeepSeek API key through the UI; add and select a
@@ -1280,7 +1288,7 @@ client cannot show what it saw or changed, narrow the task before continuing.
 
 - You want a text-only starter practice: [Beginner Practice Pack](../communication-clinic-EN.md).
 - You want the deep flagship track with files and tools: [First Safe Change](first-safe-change-EN.md).
-- You want the platform-neutral foundation first: [Universal Core Foundations](universal-core-foundations-EN.md).
+- You want the platform-neutral foundation first: [LLM Foundation Core](llm-foundation-core-v1-EN.md).
 - You want to compare two platforms fairly: [LLM Comparison Protocol](../../skills/prysai-llm-comparison-protocol/SKILL.md).
 - You want to check a changing product claim: [Platform Fact Watch](../../skills/prysai-platform-fact-watch/SKILL.md).
 

@@ -6,6 +6,12 @@
 **证据类别：** `official_fact` = 官方页面直接支持的产品事实；`unconfirmed` = 官方页面没有确认本仓库、当前账户或当前运行时的具体状态；`local_unreproduced_boundary` = 本轮没有在本地运行相应产品流程，因此不能把文档描述写成本地运行证据。
 **许可证/资产边界：** 本文件只记录事实和官方链接，没有复制外部正文、代码、图片或可分发资产；不新增外部资产许可主张。
 
+> Maintenance update, 2026-12-11: this is the historical August inventory.
+> `OF-003`, `OF-004`, `OF-010`, `OF-011`, and `OF-013` are now `stale`;
+> see the [December source recheck](codex-maintenance-source-recheck-2026-12-11.md)
+> for the changed Cloud scope, approval exception, and model guidance. Other
+> entries retain their original dates and have not received a full recheck.
+
 ## 结论摘要
 
 - 第 4 章可以把 sandbox 与 approval policy 教成两个互补但不同的控制层：前者限制技术行动空间，后者决定何时暂停请求批准。网络访问、连接器/MCP 副作用和工作区外写入都不能仅凭“Agent 能理解”来推断已获授权。
@@ -52,7 +58,7 @@ checked_at: "2026-08-09"
 applies_to: "Codex Cloud 的官方运行模型；环境配置、网络开关和组织策略可能改变可用范围"
 owner: "facts-maintainer"
 next_review: "2026-09-09"
-claim_status: "current"
+claim_status: "stale"
 evidence_class: "official_fact"
 chapter_refs: ["第4章", "第5章"]
 ```
@@ -66,7 +72,7 @@ checked_at: "2026-08-09"
 applies_to: "官方 Codex 本地安全与审批模型中由 app、connector 或 MCP 暴露的工具调用"
 owner: "facts-maintainer"
 next_review: "2026-09-09"
-claim_status: "current"
+claim_status: "stale"
 evidence_class: "official_fact"
 chapter_refs: ["第4章", "第7章"]
 ```
@@ -150,7 +156,7 @@ checked_at: "2026-08-09"
 applies_to: "官方 Models 页面展示的产品定位；这些描述不是本项目的独立性能、成本或性价比测量"
 owner: "facts-maintainer"
 next_review: "2026-09-09"
-claim_status: "current"
+claim_status: "stale"
 evidence_class: "official_fact"
 chapter_refs: ["第6章"]
 ```
@@ -164,7 +170,7 @@ checked_at: "2026-08-09"
 applies_to: "官方 Models 页面所列工作面矩阵；不外推到未列出的账户、区域、组织策略或未来版本"
 owner: "facts-maintainer"
 next_review: "2026-09-09"
-claim_status: "current"
+claim_status: "stale"
 evidence_class: "official_fact"
 chapter_refs: ["第5章", "第6章"]
 ```
@@ -192,7 +198,7 @@ checked_at: "2026-08-09"
 applies_to: "官方 Models 页面描述的本地 Codex 工作面与 Codex Cloud chat；不表示本仓库的配置文件或账户已经使用某个模型"
 owner: "facts-maintainer"
 next_review: "2026-09-09"
-claim_status: "current"
+claim_status: "stale"
 evidence_class: "official_fact"
 chapter_refs: ["第5章", "第6章"]
 ```

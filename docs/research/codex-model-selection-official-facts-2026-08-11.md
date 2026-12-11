@@ -1,5 +1,11 @@
 # Codex model selection: official facts and field symptoms
 
+> Historical source record: the original August access dates are retained.
+> The [2026-12-11 source recheck](codex-maintenance-source-recheck-2026-12-11.md)
+> supersedes the old model recommendations and blanket Cloud restriction.
+> Current Cloud credential handling must be checked separately from Legacy
+> Cloud. Unrechecked entries below are not a current product guarantee.
+
 **Checked:** 2026-08-11  
 **Status:** `candidate`  
 **Purpose:** Provide a dated source record for Chapter 6. This file separates

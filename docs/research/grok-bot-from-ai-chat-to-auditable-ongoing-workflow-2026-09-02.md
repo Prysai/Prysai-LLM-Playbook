@@ -1,9 +1,9 @@
 # Grok Bot: from AI chat to an auditable ongoing workflow
 
 > **Content status:** `candidate`
-> **Fact status:** `current` within the source dates and scopes below
-> **Last reviewed:** `2026-09-08`
-> **Next review:** `2026-10-08`
+> **Fact status:** `stale` for the historical API-absence search; refreshed product facts are labeled per row
+> **Last reviewed:** `2026-12-11`
+> **Next review:** `2026-12-18`
 > **Owner:** `research-maintainer`
 
 ## Identity and editorial intent
@@ -17,8 +17,8 @@
 - `owner`: `research-maintainer`
 - `audience`: learners deciding whether a low-risk ongoing AI workflow is appropriate
 - `reader_question`: what should a learner check before treating Grok Bot as an ongoing work partner?
-- `why_now`: Grok Bot is a beta product with changing documented surfaces and controls.
-- `scope_in`: the official Grok Bot surfaces and controls documented in the dated sources below, primarily accessed on 2026-09-08, plus the separately labeled user-provided demand signal accessed on 2026-09-02.
+- `why_now`: Grok Bot has changing documented surfaces and controls.
+- `scope_in`: the official Grok Bot surfaces and controls documented in the dated sources below, rechecked on 2026-12-11 where indicated, plus the separately labeled user-provided demand signal accessed on 2026-09-02.
 - `scope_out`: account, plan, regional, and device entitlement; runtime reliability; learning outcomes; and production use.
 - `related_stable_route`: `book/routes/llm-foundation-core-v1-EN.md`
 
@@ -29,7 +29,7 @@ partner rather than as another one-off chat window?
 
 The short answer is: identify the work surface, the data and action boundary,
 the evidence that will remain, and the point at which a person must decide.
-Grok Bot is officially described as a beta product with persistent
+Grok Bot launched in beta and is documented with persistent
 cloud computers, named Bots, connectors, Skills, routines, collaboration, and
 action approvals. Those capabilities make a longer workflow possible. They do
 not by themselves prove availability for a particular account, reliable
@@ -45,9 +45,10 @@ without reproducing the supplied person's name, private context, screenshots,
 paths, transcript, or efficiency claims.
 
 The timing also matters because the official documentation is time-sensitive
-and may change during the beta rollout; this snapshot should be rechecked
-against each recorded access date. Grok Bot launched on 2026-08-11 as a beta
-product, while the current help pages document its platforms and controls.
+and may change during a rollout; this snapshot should be rechecked
+against each recorded access date. The launch announcement describes a beta release on 2026-08-11; it does not
+establish today's release stage. Current help pages document its platforms
+and controls within the dated scopes below.
 
 ## The smallest useful concept
 
@@ -114,8 +115,10 @@ Approval boundary: no connector write, message, publication, or deletion.
 Stop condition: missing source, unexpected permission request, or unsupported claim.
 ```
 
-If the product asks for a login challenge, 2FA, CAPTCHA, payment, or another
-identity check, the official guidance says to take over the computer yourself.
+For this exercise, take over the computer for login challenges, 2FA, CAPTCHAs,
+identity checks, or payment details. This is the exercise boundary: current
+product documentation also permits some saved-card actions without a new
+approval each time, so do not rely on a universal built-in payment pause.
 Do not paste a password or one-time code into ordinary chat. If the task cannot
 produce the stated evidence without expanding authority, record `blocked` and
 stop.
@@ -129,19 +132,25 @@ metadata; a row is only as strong as the evidence class and scope it declares.
 
 | Claim | Evidence class | Source URL and owner | Accessed | Applies to | Limitation | Fact status | Next review |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Grok Bot launched on 2026-08-11 and is labeled beta. | `official_fact` | xAI/SpaceXAI, [Introducing Grok Bot](https://x.ai/news/introducing-grok-bot) | 2026-09-08 | The launch announcement and its stated eligible plans. | A launch announcement is not a GA, SLA, or account-level availability guarantee. | `current` | 2026-10-08 |
-| A supplied reader account describes interest in a longer-running AI work pattern rather than a one-off chat. | `reported_experience` | User-provided material; private and not published or linked. | 2026-09-02 | A demand signal for deciding whether this topic merits a bounded field note. | It is not independently verified product evidence, a representative user study, or a performance result; personal details and claims are not reproduced. | `unverified` | 2026-10-08 |
-| Grok Bot is distinct from the ordinary Grok website and mobile Grok apps. | `official_fact` | xAI/SpaceXAI, [Grok FAQ](https://docs.x.ai/grok/faq) | 2026-09-08 | Product identity and documented surface boundaries. | It does not describe every account, region, or rollout condition. | `current` | 2026-10-08 |
-| Each Bot runs on a persistent cloud VM with a browser, filesystem, and terminal; multiple Bots share a user-scoped computer. | `official_fact` | xAI/SpaceXAI, [Grok Bot overview](https://docs.x.ai/grok-bot/overview) | 2026-09-08 | The documented cloud Bot environment. | Shared storage, sessions, and credentials mean that a Bot is not automatically a security isolation boundary. | `current` | 2026-10-08 |
-| Browser/computer use and command-line work are documented, while local computer execution is a separate configurable capability. | `official_fact` | xAI/SpaceXAI, [Use the computer and apps](https://docs.x.ai/grok-bot/computer-and-apps) | 2026-09-08 | Cloud computer use and the documented desktop settings. | A visible setting does not prove that a given account has access or that a command ran successfully. | `current` | 2026-10-08 |
-| Connectors, including custom MCP connections, can provide access to external tools and data. | `official_fact` | xAI/SpaceXAI, [Connectors](https://docs.x.ai/grok/connectors) and [custom MCP tunneling](https://docs.x.ai/grok/connectors/custom-mcp-tunneling) | 2026-09-08 | Documented connector types and their permission/network prerequisites. | Connector lists, scopes, administrator controls, OAuth permissions, and rollout status can change; a local MCP server needs a public tunnel for this surface. | `current` | 2026-10-08 |
-| Skills store reusable task instructions; routines can run a Bot on a schedule and, in the documented examples, after an email arrives. | `official_fact` | xAI/SpaceXAI, [Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations) | 2026-09-08 | The documented Bot workflow UI. | The source does not establish a public Skill package format, webhook guarantee, or universal event support. | `current` | 2026-10-08 |
-| Bots can exchange messages asynchronously and collaborate in groups; the current sources describe separate limits for Bots, group chats, and routines. | `official_fact` | xAI/SpaceXAI, [Create and manage Bots](https://docs.x.ai/grok-bot/bots), [Message and collaborate](https://docs.x.ai/grok-bot/chat-and-collaboration), and [Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations) | 2026-09-08 | Current documented account and collaboration rules. | Limits and handoff behavior are volatile; they do not prove arbitrary topologies, ordering, retries, or reliability. | `current` | 2026-10-08 |
-| Approvals can gate selected messages, publications, purchases, deletions, permission changes, production changes, and legal terms; when available, Auto Review evaluates tool calls and computer actions before they run. | `official_fact` | xAI/SpaceXAI, [Approvals, security, and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) | 2026-09-08 | Documented action-level controls. | An approval controls the proposed action and does not reverse work already completed; Auto Review is model-based and should complement least privilege and explicit approval boundaries. | `current` | 2026-10-08 |
-| The mobile help page lists iPhone with iOS 18+ or Android 9+ and says the product is designed for phones rather than iPad. | `official_fact` | xAI/SpaceXAI, [Grok Bot mobile](https://docs.x.ai/grok-bot/mobile) | 2026-09-08 | The documented mobile requirements. | A help-page platform entry does not prove that the app is downloadable for every eligible account or region. | `current` | 2026-10-08 |
-| An unauthenticated GET to the official Grok Bot product page returned HTTP 403 in this review; its page content was not observed. | `not_observed` | xAI/SpaceXAI, [Grok Bot download page](https://x.ai/bot) | 2026-09-08 | One unauthenticated request from the review environment. | The response may vary with authentication, headers, network, region, or time; HTTP 403 does not prove that a reader, account, device, or region is ineligible. | `current` | 2026-10-08 |
-| Requiring an explicit work surface, action boundary, evidence check, human decision, stop condition, and a reason for each added Bot is the teaching rule this note derives from the product facts. | `project_inference` | Prysai Lab, this original note, grounded in the official sources in this table. | 2026-09-08 | A low-risk, inspectable first observation for Playbook readers. | It is not a Grok Bot feature claim, product recommendation, or proof of a complete audit trail. | `candidate` | 2026-10-08 |
-| A public Grok Bot API/SDK, complete approval-audit API, offline model runtime, and universal multi-Bot execution contract were not found in this review. | `not_observed` | xAI/SpaceXAI, [Grok Bot overview](https://docs.x.ai/grok-bot/overview), [approvals documentation](https://docs.x.ai/grok-bot/approvals-security-and-privacy), and the official URLs in this table. | 2026-09-08 | This bounded documentation search. | Absence from the reviewed pages is not proof that no private, newly released, or separately documented capability exists. | `current` | 2026-10-08 |
+| Grok Bot launched in beta on 2026-08-11. | `official_fact` | xAI/SpaceXAI, [Introducing Grok Bot](https://grok.com/news/introducing-grok-bot) | 2026-12-11 | The launch announcement and its stated eligible plans. | The announcement establishes launch-time beta status, not today's release stage, plans, SLA, or account availability. | `current` | 2027-01-11 |
+| A supplied reader account describes interest in a longer-running AI work pattern rather than a one-off chat. | `reported_experience` | User-provided material; private and not published or linked. | 2026-09-02 | A demand signal for deciding whether this topic merits a bounded field note. | It is not independently verified product evidence, a representative user study, or a performance result; personal details and claims are not reproduced. | `unverified` | 2026-12-18 |
+| Grok Bot is distinct from the ordinary Grok website and mobile Grok apps. | `official_fact` | xAI/SpaceXAI, [Grok FAQ](https://docs.grok.com/grok/faq) | 2026-12-11 | Product identity and documented surface boundaries. | It does not describe every account, region, or rollout condition. | `current` | 2027-01-11 |
+| Bots use a persistent cloud computer with a browser, filesystem, and terminal; own Bots share a user-account computer. | `official_fact` | xAI/SpaceXAI, [computer and apps](https://docs.grok.com/grok-bot/computer-and-apps) and [security](https://docs.grok.com/grok-bot/approvals-security-and-privacy) | 2026-12-11 | The documented cloud Bot environment. | Files, browser sessions, and CLI credentials are shared across the roster; deleting a Bot does not remove them. A Bot name is not a security isolation boundary. | `current` | 2027-01-11 |
+| Browser/computer use and command-line work are documented, while local computer execution is a separate configurable capability. | `official_fact` | xAI/SpaceXAI, [Use the computer and apps](https://docs.grok.com/grok-bot/computer-and-apps) | 2026-12-11 | Cloud computer use and the documented desktop settings. | A visible setting does not prove that a given account has access or that a command ran successfully. | `current` | 2027-01-11 |
+| Connectors, including custom MCP connections, can provide access to external tools and data. | `official_fact` | xAI/SpaceXAI, [Connectors](https://docs.grok.com/grok/connectors) and [custom MCP tunneling](https://docs.grok.com/grok/connectors/custom-mcp-tunneling) | 2026-12-11 | Documented connector types and their permission/network prerequisites. | Connector lists, scopes, administrator controls, OAuth permissions, and rollout status can change; a local MCP server needs a public tunnel for this surface. | `current` | 2027-01-11 |
+| Skills store reusable task instructions; routines can run a Bot on a schedule and, in the documented examples, after an email arrives. | `official_fact` | xAI/SpaceXAI, [Skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations) and [routine triggers](https://docs.grok.com/grok-bot/routine-triggers) | 2026-12-11 | The documented Bot workflow UI. | Trigger conditions, account permissions, limits, and delays apply; no routine was created or run here. A Skill UI does not establish a public package format. | `current` | 2027-01-11 |
+| Bots can exchange messages asynchronously and collaborate in groups; the routine-trigger page documents routine limits. | `official_fact` | xAI/SpaceXAI, [message and collaborate](https://docs.grok.com/grok-bot/chat-and-collaboration) and [routine triggers](https://docs.grok.com/grok-bot/routine-triggers) | 2026-12-11 | Current documented account and collaboration rules. | Bot-count and group-count limits were not re-established. Collaboration does not prove arbitrary topology, ordering, retries, or reliability. | `current` | 2027-01-11 |
+| Matching Ask first rules pause for the user; Auto Review evaluates actions and lets most proceed automatically. | `official_fact` | xAI/SpaceXAI, [Approvals, security, and privacy](https://docs.grok.com/grok-bot/approvals-security-and-privacy) | 2026-12-11 | Documented action-level controls. | Saved Vault cards can be filled without separate approval each time, and card details may be visible to the model in Bot-app chats. Set explicit exercise boundaries; product approval is not complete auditing or rollback. | `current` | 2027-01-11 |
+| The mobile page lists iOS 18+, Android 9+, and iPadOS 18+; mobile clients use the same hosted Bots and computer. | `official_fact` | xAI/SpaceXAI, [Grok Bot mobile](https://docs.grok.com/grok-bot/mobile) | 2026-12-11 | The documented mobile requirements. | Computer update and recovery remain desktop-only. Listed requirements do not establish app-store, account, or regional availability. | `current` | 2027-01-11 |
+| A 2026-12-11 unauthenticated GET to x.ai/bot redirected to grok.com/product/bot and returned HTTP 200 with readable content. | `not_observed` | xAI/SpaceXAI, [Grok Bot product page](https://grok.com/product/bot) | 2026-12-11 | One unauthenticated request from the review environment. | The 2026-09-08 request returned 403; that is a historical observation. Neither response proves entitlement, device compatibility, or runtime success. | `current` | 2027-01-11 |
+| Requiring an explicit work surface, action boundary, evidence check, human decision, stop condition, and a reason for each added Bot is the teaching rule this note derives from the product facts. | `project_inference` | Prysai Lab, this original note, grounded in the official sources in this table. | 2026-09-08 | A low-risk, inspectable first observation for Playbook readers. | It is not a Grok Bot feature claim, product recommendation, or proof of a complete audit trail. | `candidate` | 2026-12-18 |
+| In the historical 2026-09-08 search, a public Grok Bot API/SDK, complete approval-audit API, offline model runtime, and universal multi-Bot execution contract were not found. | `not_observed` | xAI/SpaceXAI, [Grok Bot overview](https://docs.grok.com/grok-bot/overview), [approvals documentation](https://docs.grok.com/grok-bot/approvals-security-and-privacy), and the official URLs in this table. | 2026-09-08 | This bounded documentation search. | Historical 2026-09-08 search only; no comprehensive API/SDK inventory was performed in December. This row must not be used as a current absence claim. | `stale` | 2026-12-18 |
+
+The [December source recheck](platform-source-recheck-2026-12-11.md) records
+which subclaims were supported, changed, or left unrechecked. Source-access
+dates for the private report, original inference, and old API search are
+retained. Their December 18 maintenance date schedules disposition; it does
+not certify new evidence. The original review deadline was October 8.
 
 ## What this note does not prove
 
@@ -170,12 +179,11 @@ scope and the account or administrator boundary for the specific action.
 decision was requested. It is not proof that every side effect was reviewed or
 that the final external state matches the proposal.
 
-**Mobile availability.** The official mobile help page lists iPhone with iOS
-18+ or Android 9+ and says the product is designed for phones, not iPad. The
-product page returned HTTP 403 to this review environment, so its content could
-not be inspected here. Neither a help-page requirement nor a product-page
-response proves download eligibility for every account or region. Keep universal
-availability unverified until an account- and region-specific check resolves it.
+**Mobile availability.** The official mobile help page now lists iOS 18+,
+Android 9+, and iPadOS 18+. The product page returned readable content after a
+redirect on December 11; the September 403 is retained as history. Neither the
+requirements nor a successful page request proves download eligibility for
+every account or region. Computer update and recovery still require desktop.
 
 **Many Bots versus a guaranteed system.** Named Bots and asynchronous handoffs
 support a collaboration pattern. They do not establish arbitrary topology,
@@ -230,6 +238,6 @@ completion ordering, retry guarantees, resource isolation, or an API contract.
 - `release_commit`: to be recorded after review and merge.
 - `rollback_target`: `c85cfbe4` before this Reader projection.
 - `unverified_boundary`: account entitlement, regional availability, runtime
-  behavior, source freshness after 2026-09-08, complete audit coverage, API/SDK
+  behavior, source freshness beyond each recorded access date, complete audit coverage, API/SDK
   availability, reliability, security, ROI, learning outcomes, and production
   readiness remain unverified.
