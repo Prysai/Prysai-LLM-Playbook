@@ -129,9 +129,43 @@ def main() -> int:
     next_review = timely.metadata_value(note, "Next review")
     require(last_reviewed is not None and next_review is not None, "canonical note review metadata is missing")
     last_reviewed_date = date.fromisoformat(last_reviewed)
-    next_review_date = date.fromisoformat(next_review)
     valid_errors = run_fixture(note)
     require(not valid_errors, f"valid source-first field note was rejected: {valid_errors}")
+
+    source_section = re.search(
+        r"(?ms)^##\s+What the evidence supports\s*$\n(.*?)(?=^##\s+|\Z)",
+        note,
+    )
+    require(source_section is not None, "source table fixture is missing")
+    table_rows = [
+        (line, timely.table_cells(line))
+        for line in source_section.group(1).splitlines()
+        if timely.table_cells(line)
+    ]
+    headers = [value.casefold() for value in table_rows[0][1]]
+    evidence_column = headers.index("evidence class")
+    status_column = headers.index("fact status")
+    source_column = headers.index("source url and owner")
+    review_column = headers.index("next review")
+    current_rows = [
+        (line, cells)
+        for line, cells in table_rows[2:]
+        if cells[evidence_column].strip("`") == "official_fact"
+        and cells[status_column].strip("`") == "current"
+    ]
+    require(bool(current_rows), "fixture needs a current official claim")
+    current_line, current_cells = current_rows[0]
+    source_cell = current_cells[source_column]
+    current_claim_review = date.fromisoformat(current_cells[review_column])
+
+    def mutate_current_cell(column: int, value: str) -> str:
+        cells = current_cells.copy()
+        cells[column] = value
+        altered_line = "| " + " | ".join(cells) + " |"
+        require(altered_line != current_line, "negative fixture mutation did not change its row")
+        altered = note.replace(current_line, altered_line, 1)
+        require(altered != note, "negative fixture row was not found")
+        return altered
 
     cases = {
         "reader question": remove_section(note, "The practical question"),
@@ -193,28 +227,27 @@ def main() -> int:
         "misordered sections were accepted",
     )
 
-    no_source_url = note.replace(
-        "xAI/SpaceXAI, [Introducing Grok Bot](https://x.ai/news/introducing-grok-bot)",
-        "xAI/SpaceXAI, Introducing Grok Bot",
-        1,
+    no_source_url = mutate_current_cell(
+        source_column,
+        re.sub(r"\]\(https://[^)]+\)", "]", source_cell),
     )
     require(
         any("source URL and owner" in error for error in run_fixture(no_source_url)),
         "a source row without a URL was accepted",
     )
-    no_source_owner = note.replace(
-        "xAI/SpaceXAI, [Introducing Grok Bot](https://x.ai/news/introducing-grok-bot)",
-        "[Introducing Grok Bot](https://x.ai/news/introducing-grok-bot)",
-        1,
+    source_links = re.findall(r"\[[^\]]+\]\(https://[^)]+\)", source_cell)
+    require(bool(source_links), "official source fixture needs a Markdown link")
+    no_source_owner = mutate_current_cell(
+        source_column,
+        "; ".join(source_links),
     )
     require(
         any("source owner" in error for error in run_fixture(no_source_owner)),
         "a source row without an owner was accepted",
     )
-    private_official_source = note.replace(
-        "xAI/SpaceXAI, [Introducing Grok Bot](https://x.ai/news/introducing-grok-bot)",
+    private_official_source = mutate_current_cell(
+        source_column,
         "User-provided private material",
-        1,
     )
     require(
         any("source URL and owner" in error for error in run_fixture(private_official_source)),
@@ -236,10 +269,9 @@ def main() -> int:
         any("accessed date" in error for error in run_fixture(review_date_too_old)),
         "a note reviewed before one of its claims was accepted",
     )
-    claim_review_date_too_early = note.replace(
-        f" | {next_review} |",
-        f" | {last_reviewed} |",
-        1,
+    claim_review_date_too_early = mutate_current_cell(
+        review_column,
+        (date.fromisoformat(next_review) - timedelta(days=1)).isoformat(),
     )
     require(
         any("note Next review" in error for error in run_fixture(claim_review_date_too_early)),
@@ -253,7 +285,7 @@ def main() -> int:
     require(
         any(
             "current claim is due for review" in error
-            for error in run_fixture(note, as_of=next_review_date)
+            for error in run_fixture(note, as_of=current_claim_review)
         ),
         "a current claim due on the as-of date was accepted",
     )

@@ -82,13 +82,21 @@ Local checks on December 11 passed: `validate_project.py`,
 with `python -X utf8`. The search check covers 105 documents; locale coverage
 checks paths and declarations, not translation quality.
 
+The existing timely-content regression fixtures now read the current official
+row's source cell and claim deadline, rather than depending on an old vendor
+URL or assuming that every current claim shares the document's earliest review
+date. Negative mutations must change the row. The focused suite passes 71
+fixtures; the unified runner passes all 51 script suites plus unittest
+discovery (`passed=52`, `failed=0`). Runtime validator behavior is unchanged.
+
 `validate_core_course.py` still reports five units, five outcomes, and
 `candidate / not_run`. `validate_release_readiness.py` accepts the honest
 `not_ready` decision with a release-evidence blocker. `audit_input_archives.py`
 returns `INPUT_ARCHIVE_AUDIT_INCOMPLETE` with six `not_configured` inputs.
 Remote CI and merge state belong in the PR and must be checked separately.
 
-Changes are documentation and generated Reader metadata. Recovery is a normal
+Changes are documentation, generated Reader metadata, and the affected test
+fixture. Recovery is a normal
 revert of the maintenance commit followed by regeneration of locale/search
 outputs. No installation, migration, credential submission, model trial,
 production change, or external message is part of the content audit. GitHub
