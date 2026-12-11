@@ -1,5 +1,8 @@
 # Research records
 
+- [December platform source recheck](platform-source-recheck-2026-12-11.md) — Grok Bot account, mobile, approval, and evidence-row review; DeepSeek package runtime requirements.
+- [December Codex source recheck](codex-maintenance-source-recheck-2026-12-11.md) — model retirement and positioning, current versus Legacy Cloud credentials, and historical claim disposition.
+
 `docs/research/` stores dated, source-backed records that inform the book and
 site. It includes official product facts, structure studies, public user
 reports, and project audits.

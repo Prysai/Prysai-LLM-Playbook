@@ -1576,7 +1576,7 @@
       "kind": "chapter",
       "stem": "book/chapters/05-choose-the-codex-surface",
       "source_locale": "EN",
-      "source_revision": "worktree-2026-08-11",
+      "source_revision": "2026-12-11-maintenance-refresh",
       "legacy_paths": [
         "book/chapters/05-choose-the-codex-surface.md"
       ],
@@ -1594,7 +1594,7 @@
           "translated_from": "EN",
           "source_revision": "75ae63be087590c77a1ff3556415e272046489fc",
           "coverage": "full",
-          "reason": "Simplified Chinese translation exists; independent language review is pending."
+          "reason": "Simplified Chinese translation exists; independent language review is pending. English source changed on 2026-12-11; alignment is pending."
         },
         "ES": {
           "path": "book/chapters/05-choose-the-codex-surface-ES.md",
@@ -1603,7 +1603,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-15",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent Spanish language review remains pending."
+          "reason": "Localized source draft exists; independent Spanish language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "JA": {
           "path": "book/chapters/05-choose-the-codex-surface-JA.md",
@@ -1612,7 +1612,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-15",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent Japanese language review remains pending."
+          "reason": "Localized source draft exists; independent Japanese language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "KO": {
           "path": "book/chapters/05-choose-the-codex-surface-KO.md",
@@ -1621,7 +1621,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-15",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent Korean language review remains pending."
+          "reason": "Localized source draft exists; independent Korean language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "DE": {
           "path": "book/chapters/05-choose-the-codex-surface-DE.md",
@@ -1630,7 +1630,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent German language review remains pending."
+          "reason": "Localized source draft exists; independent German language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "ZHTW": {
           "path": "book/chapters/05-choose-the-codex-surface-ZHTW.md",
@@ -1640,7 +1640,7 @@
           "source_revision": "2026-08-18-zhtw-bootstrap",
           "coverage": "full",
           "run_status": "not_run",
-          "reason": "繁體中文候選譯文由現有中文源轉換後建立；獨立語言審校與學習者執行證據仍待完成。"
+          "reason": "繁體中文候選譯文由現有中文源轉換後建立；獨立語言審校與學習者執行證據仍待完成。 English source changed on 2026-12-11; alignment is pending."
         },
         "FR": {
           "path": "book/chapters/05-choose-the-codex-surface-FR.md",
@@ -1649,7 +1649,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-21-fr-bootstrap",
           "coverage": "full",
-          "reason": "French file exists and is structurally complete; independent native-language review and learner-run evidence remain pending."
+          "reason": "French file exists and is structurally complete; independent native-language review and learner-run evidence remain pending. English source changed on 2026-12-11; alignment is pending."
         }
       }
     },
@@ -1658,7 +1658,7 @@
       "kind": "chapter",
       "stem": "book/chapters/06-model-selection",
       "source_locale": "EN",
-      "source_revision": "worktree-2026-08-11",
+      "source_revision": "2026-12-11-maintenance-refresh",
       "legacy_paths": [
         "book/chapters/06-model-selection.md"
       ],
@@ -1676,7 +1676,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-11",
           "coverage": "full",
-          "reason": "Simplified Chinese translation exists; independent language review is pending."
+          "reason": "Simplified Chinese translation exists; independent language review is pending. English source changed on 2026-12-11; alignment is pending."
         },
         "ES": {
           "path": "book/chapters/06-model-selection-ES.md",
@@ -1685,7 +1685,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent Spanish language review remains pending."
+          "reason": "Localized source draft exists; independent Spanish language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "JA": {
           "path": "book/chapters/06-model-selection-JA.md",
@@ -1694,7 +1694,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent Japanese language review remains pending."
+          "reason": "Localized source draft exists; independent Japanese language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "KO": {
           "path": "book/chapters/06-model-selection-KO.md",
@@ -1703,7 +1703,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent Korean language review remains pending."
+          "reason": "Localized source draft exists; independent Korean language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "DE": {
           "path": "book/chapters/06-model-selection-DE.md",
@@ -1712,7 +1712,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
           "coverage": "full",
-          "reason": "Localized source draft exists; independent German language review remains pending."
+          "reason": "Localized source draft exists; independent German language review remains pending. English source changed on 2026-12-11; alignment is pending."
         },
         "ZHTW": {
           "path": "book/chapters/06-model-selection-ZHTW.md",
@@ -1722,7 +1722,7 @@
           "source_revision": "2026-08-18-zhtw-bootstrap",
           "coverage": "full",
           "run_status": "not_run",
-          "reason": "繁體中文候選譯文由現有中文源轉換後建立；獨立語言審校與學習者執行證據仍待完成。"
+          "reason": "繁體中文候選譯文由現有中文源轉換後建立；獨立語言審校與學習者執行證據仍待完成。 English source changed on 2026-12-11; alignment is pending."
         },
         "FR": {
           "path": "book/chapters/06-model-selection-FR.md",
@@ -1731,7 +1731,7 @@
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-21-fr-bootstrap",
           "coverage": "full",
-          "reason": "French file exists and is structurally complete; independent native-language review and learner-run evidence remain pending."
+          "reason": "French file exists and is structurally complete; independent native-language review and learner-run evidence remain pending. English source changed on 2026-12-11; alignment is pending."
         }
       }
     },
@@ -4890,7 +4890,7 @@
       "kind": "learning-route",
       "stem": "book/routes/platform-adapter-guide",
       "source_locale": "EN",
-      "source_revision": "2026-09-08-platform-encyclopedia-v14",
+      "source_revision": "2026-12-11-maintenance-refresh",
       "locales": {
         "EN": {
           "path": "book/routes/platform-adapter-guide-EN.md",
@@ -4907,7 +4907,7 @@
           "run_status": "not_run",
           "translated_from": "EN",
           "source_revision": "2026-09-08-platform-encyclopedia-v14",
-          "reason": "Simplified Chinese route is aligned to the 2026-09-08 English encyclopedia revision; independent native-language review, installation evidence, and learner-run evidence remain pending."
+          "reason": "Simplified Chinese route is aligned to the 2026-09-08 English encyclopedia revision; independent native-language review, installation evidence, and learner-run evidence remain pending. English source changed on 2026-12-11; alignment is pending."
         },
         "ES": {
           "path": "book/routes/platform-adapter-guide-ES.md",
@@ -4917,7 +4917,7 @@
           "run_status": "not_run",
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
-          "reason": "Spanish adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending."
+          "reason": "Spanish adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending. English source changed on 2026-12-11; alignment is pending."
         },
         "JA": {
           "path": "book/routes/platform-adapter-guide-JA.md",
@@ -4927,7 +4927,7 @@
           "run_status": "not_run",
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
-          "reason": "Japanese adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending."
+          "reason": "Japanese adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending. English source changed on 2026-12-11; alignment is pending."
         },
         "KO": {
           "path": "book/routes/platform-adapter-guide-KO.md",
@@ -4937,7 +4937,7 @@
           "run_status": "not_run",
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
-          "reason": "Korean adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending."
+          "reason": "Korean adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending. English source changed on 2026-12-11; alignment is pending."
         },
         "DE": {
           "path": "book/routes/platform-adapter-guide-DE.md",
@@ -4947,7 +4947,7 @@
           "run_status": "not_run",
           "translated_from": "EN",
           "source_revision": "worktree-2026-08-16",
-          "reason": "German adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending."
+          "reason": "German adapter guide predates the 2026-09-08 English encyclopedia revision; update and independent language review remain pending. English source changed on 2026-12-11; alignment is pending."
         },
         "ZHTW": {
           "path": "book/routes/platform-adapter-guide-ZHTW.md",
@@ -4957,7 +4957,7 @@
           "source_revision": "2026-09-08-platform-encyclopedia-v14",
           "coverage": "full",
           "run_status": "not_run",
-          "reason": "繁體中文路線已對齊 2026-09-08 英文百科修訂；獨立母語審校、安裝證據與學習者執行證據仍待完成。"
+          "reason": "繁體中文路線已對齊 2026-09-08 英文百科修訂；獨立母語審校、安裝證據與學習者執行證據仍待完成。 English source changed on 2026-12-11; alignment is pending."
         },
         "FR": {
           "path": "book/routes/platform-adapter-guide-FR.md",
@@ -4967,7 +4967,7 @@
           "source_revision": "worktree-2026-08-21-fr-bootstrap",
           "coverage": "full",
           "run_status": "not_run",
-          "reason": "French file predates the 2026-09-08 English encyclopedia revision; update, independent native-language review, and learner-run evidence remain pending."
+          "reason": "French file predates the 2026-09-08 English encyclopedia revision; update, independent native-language review, and learner-run evidence remain pending. English source changed on 2026-12-11; alignment is pending."
         }
       }
     },

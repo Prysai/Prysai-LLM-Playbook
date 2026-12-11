@@ -1,4 +1,4 @@
-<!-- content_id: chapter-05-choose-the-codex-surface | locale: EN | language: en | default_locale: EN | translation_status: source | source_revision: worktree-2026-08-11 -->
+<!-- content_id: chapter-05-choose-the-codex-surface | locale: EN | language: en | default_locale: EN | translation_status: source | source_revision: 2026-12-11-maintenance-refresh -->
 
 # Chapter 5: Choose the Right Codex Surface
 
@@ -262,13 +262,24 @@ reviewer:
 Use `not_observed` when the task was not run or the evidence was not collected.
 Do not turn missing evidence into `yes` or `no` merely to complete the form.
 
-## 5. Cloud has a setup phase and an agent phase
+## 5. Check the Cloud environment and credential lifecycle
 
-The official Cloud documentation treats setup and agent execution as different
-parts of the lifecycle. Setup may install dependencies with network access.
-After setup, the agent phase is normally offline unless the environment is
-configured otherwise. Secrets configured for the environment may be available
-to setup and removed before the agent phase.
+The 2026-12-11 official security page labels the two-phase runtime as **Codex
+Cloud (Legacy)**: setup may use the network, the agent phase is offline by
+default unless enabled, and environment secrets are removed before that phase.
+Apply that description only to the Legacy environment it names.
+
+For **current Codex Cloud**, the environment documentation distinguishes direct
+environment variables from network secrets. Programs receive placeholders for
+network secrets; a proxy substitutes the credential for allowed HTTPS
+destinations on port 443 during setup and tasks. Do not assume that every
+credential disappears after setup, or that a placeholder gives a program the
+raw secret. Check the environment's saved network policy and credential type.
+
+See the [dated source recheck](../../docs/research/codex-maintenance-source-recheck-2026-12-11.md)
+and [current Cloud environment documentation](https://learn.chatgpt.com/docs/environments/cloud-environments.md#environment-variables-and-secrets)
+before configuring a real environment. This chapter has not tested either
+credential path.
 
 Record these fields separately:
 
@@ -396,13 +407,17 @@ current product claim.
 | Volatile fact | First-party source | Accessed | Scope boundary |
 |---|---|---|---|
 | Codex chat work surfaces include Local, Worktree, and Cloud | https://learn.chatgpt.com/docs/environments/modes.md | 2026-08-09 | Official environment description; does not prove this account or task can use each surface |
-| Cloud setup and agent are separate phases | https://learn.chatgpt.com/docs/environments/cloud-environment.md | 2026-08-09 | Official Cloud lifecycle; does not prove a Cloud task ran here |
-| Setup networking, agent networking, and secret lifetime have separate boundaries | https://learn.chatgpt.com/docs/environments/cloud-environment.md; https://learn.chatgpt.com/docs/cloud/internet-access.md | 2026-08-09 | Official configuration guidance; organization policy and runtime evidence still matter |
+| Legacy Cloud uses separate setup and agent phases | https://learn.chatgpt.com/docs/agent-approvals-security.md | 2026-12-11 | The page explicitly names Legacy Cloud; does not prove a Cloud task ran here |
+| Current Cloud distinguishes direct variables and network secrets | https://learn.chatgpt.com/docs/environments/cloud-environments.md#environment-variables-and-secrets | 2026-12-11 | Current setup/task credential delivery; allowed destinations, network policy, and runtime evidence still matter |
 | Local permission and approval layers are distinct | https://learn.chatgpt.com/docs/agent-approvals-security.md | 2026-08-09 | Official security model; does not prove the current session’s effective configuration |
 | CLI, IDE, Cloud, and model support differ by surface | https://learn.chatgpt.com/docs/codex/cli.md; https://learn.chatgpt.com/docs/codex/ide.md; https://learn.chatgpt.com/docs/cloud.md; https://learn.chatgpt.com/docs/models.md | 2026-08-09 | Official product pages; account, workspace, rollout, and version can change availability |
 
 The [official fact cards](../../docs/research/openai-codex-facts-refresh-2026-08-09.md)
-provide the project’s dated summaries and limits. The [field-problem research](../../docs/research/field-problems-codex.md)
+provide the project’s historical summaries and limits. The
+[December source recheck](../../docs/research/codex-maintenance-source-recheck-2026-12-11.md)
+records the current Cloud correction, owned by `facts-maintainer` with next
+review on 2027-01-11. Other August sources retain their dates and require a
+fresh check before use as current guidance. The [field-problem research](../../docs/research/field-problems-codex.md)
 and related surface/forum records
 provide public user reports. None of those records is a substitute for a
 current account-level or runtime observation.

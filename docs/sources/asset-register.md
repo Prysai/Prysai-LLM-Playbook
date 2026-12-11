@@ -17,6 +17,16 @@
 
 ## 来源清单
 
+**2026-12-11 maintenance reference update:**
+`docs/research/platform-source-recheck-2026-12-11.md` and
+`docs/research/codex-maintenance-source-recheck-2026-12-11.md` contain original
+summaries of linked first-party documentation, repository records, and npm
+metadata. Sources, access dates, owners, scopes, and review dates are recorded
+there. All external material remains `reference-only`; no external prose,
+screenshots, code, logos, private reports, or executable package assets are
+bundled. These records do not grant redistribution rights or establish
+installation, account access, runtime behavior, or learner outcomes.
+
 **新增资产记录 S149：** `assets/teaching/first-attempt-evidence-receipt-red-black.svg` 是 Prysai Lab 于 2026-08-25 创作的原创红黑编辑式教学图，展示如何把一次低风险、有限范围的首次尝试变成可检查的回执：写清目标、只保留安全输入、保存实际运行记录、做一次聚焦检查，并记录结果、限制、未知项和下一步。它只使用项目自有文字、几何图形和系统字体，不含外部图片、字体、图标、代码或远程请求；它是候选教学解释，不证明运行成功、学习效果、权限、可访问性合规或生产就绪。
 
 **新增页面记录 S150：** `site/visuals.html`、`site/visuals.css`、`site/visuals.js` 与 `scripts/browser_smoke.mjs` 的 2026-08-25 更新把首次尝试回执接入八语种视觉导览：五个可选择节点分别对应结果、安全输入、实际发生、聚焦检查以及结果/限制/未知，并同步更新十一步视觉路线、Reader locale 路径、图片替代文字、交互状态和 JavaScript 关闭时的五步文字回退。它复用 S149 的项目原创 SVG，不引入外部图片、字体、脚本、文案或远程请求；它仍是 candidate 视觉与记录辅助，不证明运行成功、学习效果、迁移、可访问性合规或生产就绪。
