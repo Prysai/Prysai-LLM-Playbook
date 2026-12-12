@@ -17,6 +17,15 @@
 
 ## 来源清单
 
+**2026-12-11 publication reference update:**
+`docs/adr/0054-automatic-reviewed-main-publication.md` records first-party
+GitHub API references, Hugging Face package metadata, access dates, scope,
+owner, and next review. Publication scripts, regression fixtures, and the
+recovery receipt are original project work. External material remains
+`reference-only`; no vendor prose, implementation, credential, or private
+deployment configuration is redistributed. A locally checked CLI help page
+does not establish a successful provider upload.
+
 **2026-12-11 maintenance reference update:**
 `docs/research/platform-source-recheck-2026-12-11.md` and
 `docs/research/codex-maintenance-source-recheck-2026-12-11.md` contain original
