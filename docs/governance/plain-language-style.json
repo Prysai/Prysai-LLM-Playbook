@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "owner": "localization-maintainer",
+  "reviewed_at": "2026-12-11",
+  "next_review": "2027-01-11",
+  "purpose": "Editorial rules for beginner technical documentation, not a fluency score or an AI-authorship detector.",
+  "scope": "first-safe-change-route pilot; all Reader documents receive heuristic triage only",
+  "reference_locale": "en",
+  "tie_break": "keep-current",
+  "rules": [
+    "Name the actor, action, target, and check when the source provides them.",
+    "Keep facts, conditions, uncertainty, negations, and explicit safety boundaries.",
+    "Preserve code, commands, inline-code contents, paths, URLs, anchors, numbers, placeholders, identity and status metadata.",
+    "Read the target language before comparing English; do not infer correct style from corpus majority alone.",
+    "Replace a calque only when a specific language or meaning reason supports the change.",
+    "Keep useful disclosures and language-specific punctuation; do not apply English phrase bans globally.",
+    "Do not invent personal experience, sources, performance figures, or new product claims.",
+    "Record change and keep decisions; leave translation and learner states unchanged."
+  ],
+  "locales": {
+    "en": {"register": "direct, friendly factual tutorial", "terms": ["fixture", "checker", "working copy"], "source_edit": "deferred in this translation pilot"},
+    "zh": {"register": "clear mainland Simplified Chinese", "terms": ["固定练习材料", "检查器", "工作副本"], "avoid": ["夹具形状", "安装损坏"]},
+    "zh-tw": {"register": "Taiwan Traditional Chinese tutorial", "terms": ["檔案", "資料夾", "執行"], "avoid": ["automatic Simplified-to-Traditional conversion as editorial review"]},
+    "es": {"register": "neutral international Spanish; retain existing tú", "rules": ["Render a successful test as success or passing a check, never as a step."]},
+    "ja": {"register": "consistent です・ます tutorial", "rules": ["Make operation verbs explicit; retain the distinction between changing CSS and adding a framework."]},
+    "ko": {"register": "consistent 합니다/하세요 tutorial", "rules": ["Prefer ordinary Korean actions over English noun stacks; keep operation prohibitions distinct."]},
+    "de": {"register": "retain tutorial du", "rules": ["Use concrete beginner terms; avoid literal noun chains and distinguish build from compilation."]},
+    "fr": {"register": "retain the route's vous", "rules": ["Distinguish page title from heading and viewport width from an unspecified dimension."]}
+  },
+  "review_boundary": "AI-assisted candidate edits; independent human native-language review remains pending."
+}
