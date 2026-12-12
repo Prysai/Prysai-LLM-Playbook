@@ -5,21 +5,22 @@
 **Statut :** `candidate`. **Exécution :** `not_run`.
 **Traduction :** version française en cours ; relecture indépendante à venir.
 
-Cette route est le pont facultatif entre le Chapitre 2 et le Lab 001. Elle
+Ce parcours sert de transition facultative entre le Chapitre 2 et le Lab 001. Il
 propose un README volontairement incomplet, une seule modification locale et
-un contrôle visible. Elle ne demande ni compte, ni installation, ni réseau, ni
+un contrôle visible. Il ne demande ni compte, ni installation, ni réseau, ni
 Git, et ne prouve pas qu’un modèle a réellement effectué une action.
 
 ## Problème
 
-Le Lab 001 suppose un projet jetable et une source réelle pour la commande de
-vérification. Une personne qui débute n’en possède pas toujours un. Une fixture
-locale sépare donc l’apprentissage de la méthode de la recherche d’un projet.
+Le Lab 001 suppose un projet temporaire et une source réelle pour la commande de
+vérification. Les débutants n’ont pas toujours de projet adapté. Des fichiers
+d’exercice locaux permettent donc d’apprendre la méthode sans devoir d’abord
+chercher un projet.
 
 ## Concept
 
-Une fixture sépare *la pratique de la méthode* de *la recherche d’un projet
-approprié*. Elle est synthétique, locale et temporaire. La seule modification
+Un jeu de fichiers d’exercice sépare *la pratique de la méthode* de *la recherche
+d’un projet approprié*. Il est fictif, local et temporaire. La seule modification
 prévue concerne le README ; le vérificateur lit ce fichier et renvoie un résultat
 court. La condition d’acceptation devient ainsi visible sans compte, réseau,
 installation, Git, commit, envoi vers un dépôt distant, publication ni donnée
@@ -27,11 +28,11 @@ personnelle.
 
 ## Décision
 
-Utilisez la [fixture First Safe Change](../../examples/lab-001-v1/README-FR.md)
+Utilisez les [fichiers d’exercice First Safe Change](../../examples/lab-001-v1/README-FR.md)
 si vous n’avez pas déjà un projet local temporaire. Copiez tout le dossier dans
 `.work/` ou dans un autre répertoire de travail provisoire afin de laisser
 l’erreur initiale disponible pour la prochaine personne. Ne modifiez jamais la
-fixture originale du dépôt.
+copie originale du dépôt.
 
 ## Action
 
@@ -44,8 +45,9 @@ Choisissez ensuite l’un de ces deux contrôles :
 
 1. **Contrôle sans exécution (par défaut).** Ouvrez `seed/README.md` et
    `expected/acceptance.json` dans la copie. Avant toute modification, le README
-   manque deux détails d’aperçu. Après l’unique correction autorisée, vérifiez
-   visuellement que les trois chaînes de `required_readme_strings` sont présentes.
+   manque deux informations nécessaires à la prévisualisation. Après l’unique
+   correction autorisée, vérifiez visuellement que les trois chaînes de
+   `required_readme_strings` sont présentes.
 2. **Vérificateur local facultatif.** Utilisez-le seulement si Python 3 fonctionne
    déjà sur votre machine. Ouvrez un terminal dans la copie et lancez :
 
@@ -58,7 +60,7 @@ est volontairement incomplet. Utilisez la fiche de tâche du README pour relire
 `seed/README.md`, proposer la plus petite correction, puis ne modifier que ce
 README après avoir confirmé le plan. Le même contrôle doit ensuite renvoyer
 `FIRST_SAFE_CHANGE_OK`. Si Python n’est pas disponible, n’installez pas de
-nouvel environnement pour cette route : notez
+nouvel environnement pour ce parcours : notez
 `check: manual required_readme_strings 3/3`. Si vous ne pouvez pas créer de
 copie temporaire, arrêtez-vous et utilisez la première victoire textuelle ; une
 vue GitHub n’est pas une sandbox locale.
@@ -81,10 +83,10 @@ d’annonce réelle, de formulaire, d’analytique, d’API ni d’image externe
 python -m http.server 4182
 ```
 
-Ouvrez `http://127.0.0.1:4182/`. Vérifiez le titre, la phrase modifiée, le titre
-resté inchangé, les cibles des liens, la console et une fenêtre de 390 px. Si la
-commande, le fichier cible ou le résultat du navigateur est ambigu, arrêtez-vous
-; n’installez pas de runtime pour cet exercice.
+Ouvrez `http://127.0.0.1:4182/`. Vérifiez le titre de l’onglet, la phrase modifiée, le titre
+affiché dans la page resté inchangé, les cibles des liens, la console et une fenêtre de 390 px de large. Si la
+commande, le fichier cible ou le résultat du navigateur est ambigu, arrêtez-vous.
+N’installez pas d’environnement d’exécution pour cet exercice.
 
 Conservez un reçu court :
 
@@ -97,9 +99,9 @@ diff : <diff relu>
 non_vérifié : déploiement, accessibilité, autres navigateurs, acceptation utilisateur
 ```
 
-Ce reçu établit un état local rendu à une seule fenêtre. Il ne prouve ni la
-qualité d’un déploiement, ni l’accessibilité, ni la sécurité, ni les performances,
-ni l’utilité du produit.
+Ce reçu atteste le rendu local observé pour une seule taille de fenêtre. Il ne
+prouve ni la qualité d’un déploiement, ni l’accessibilité, ni la sécurité, ni les
+performances, ni l’utilité du produit.
 
 ## Preuve à conserver
 
@@ -113,33 +115,33 @@ non_vérifié: exécution du modèle, transfert, déploiement
 ```
 
 Le contrôle peut seulement établir que ce README fictif respecte les chaînes
-déclarées par la fixture à un instant local. Un succès n’est ni un résultat Git,
-ni un test navigateur, ni une preuve de droits de compte, de sécurité ou
-d’apprentissage.
+déclarées par les fichiers d’exercice au moment du contrôle, sur votre machine.
+Un résultat positif n’est ni un résultat Git, ni un test navigateur, ni une preuve
+de droits de compte, de sécurité ou d’apprentissage.
 
 ## Échec et limite
 
 Ne modifiez ni le vérificateur, ni le fichier d’acceptation, ni un second
 fichier pour obtenir un succès. Si une installation, un secret, un réseau, un
-compte ou une publication devient nécessaire, arrêtez-vous : c’est une nouvelle
-décision.
+compte ou une publication devient nécessaire, arrêtez-vous : ces actions demandent
+une décision distincte.
 
 ## Réflexion
 
 - Quelle condition d’acceptation était visible avant l’édition ?
 - Que prouve le diff que ne prouve pas la phrase « c’est terminé » ?
-- Quelle information devez-vous confirmer avant d’utiliser ce modèle dans un vrai projet ?
+- Quelle information devez-vous confirmer avant d’appliquer cette méthode à un vrai projet ?
 
 ## Continuer
 
 Passez ensuite au [Lab 001 — réaliser une première tâche sûre](../labs/lab-001-first-safe-task-FR.md).
-Son installation pour débutant renvoie à cette fixture, puis ajoute les contrôles
-de projet réel : source de commande, identité de la sandbox et reprise après
-échec.
+La préparation proposée aux débutants renvoie à cette fixture, puis ajoute les
+contrôles propres à un projet réel : source de commande, identité de la sandbox
+et reprise après échec.
 
 ## Statut et limites
 
-Cette route reste `candidate` et `not_run` du point de vue d’un apprenant. Les
-tests du dépôt vérifient la forme de la fixture et le comportement déclaré du
-vérificateur ; ils n’observent ni apprenant, ni Codex ou autre modèle, ni
-transfert, ni commande réelle d’un projet.
+Ce parcours reste `candidate` et `not_run` du point de vue d’un apprenant. Les
+tests du dépôt vérifient la structure des fichiers d’exercice et le comportement
+déclaré du vérificateur ; ils n’observent ni apprenant, ni Codex ou autre modèle,
+ni transfert, ni commande réelle d’un projet.
