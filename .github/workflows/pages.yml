@@ -10,20 +10,29 @@ on:
         required: true
         default: true
         type: boolean
+      target:
+        description: "Publication surface to retry; main pushes publish all configured surfaces"
+        required: true
+        default: all
+        type: choice
+        options: [all, docs, pages, huggingface]
 
 permissions:
   contents: read
 
-# Keep concurrency at the publication boundary. The Docs job is protected by
-# a required environment review and must not hold the build, Pages, or
-# Hugging Face jobs in a workflow-wide queue.
+# Keep concurrency at each publication boundary. Reviewed main commits publish
+# automatically after their own quality/security runs pass; no second Docs
+# review may hold unrelated publication jobs in a workflow-wide queue.
 
 jobs:
   build:
     # Build the bounded site artifact on every push to main. Downstream
-    # publication jobs consume this exact candidate; a protected Docs review
-    # must not hold the build or the other publication surfaces.
+    # publication jobs consume this exact candidate after commit-bound checks.
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
     concurrency:
       group: pages-build-${{ github.ref }}
       cancel-in-progress: true
@@ -38,12 +47,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Set up GitHub Pages
-        if: ${{ (inputs.deploy || github.event_name == 'push') && github.ref == 'refs/heads/main' }}
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
       - name: Build the bounded Pages artifact
         run: python scripts/build_pages_artifact.py --output _site
+
+      - name: Wait for this main commit's quality and security checks
+        if: ${{ (inputs.deploy || github.event_name == 'push') && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/check_publication_candidate.py
+          --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"
+          --wait-seconds 1200
+
+      - name: Set up GitHub Pages
+        if: ${{ (inputs.deploy || github.event_name == 'push') && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'pages') }}
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Record candidate artifact
         run: echo "candidate_artifact=pages-candidate-${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
@@ -77,6 +95,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/docs-verifier"
           cp scripts/check_deployed_site.py "$RUNNER_TEMP/docs-verifier/check_deployed_site.py"
+          cp scripts/check_publication_candidate.py "$RUNNER_TEMP/docs-verifier/check_publication_candidate.py"
 
       - name: Upload the public Docs verifier
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -102,11 +121,12 @@ jobs:
 
   sync-huggingface:
     needs: build
-    if: ${{ (github.event_name == 'push' || inputs.deploy) && github.ref == 'refs/heads/main' }}
+    if: ${{ (github.event_name == 'push' || inputs.deploy) && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'huggingface') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       actions: read
+      contents: read
     concurrency:
       group: huggingface-publication
       cancel-in-progress: false
@@ -141,6 +161,19 @@ jobs:
           # This workflow has no uv lockfile or requirements file to cache.
           enable-cache: false
 
+      - name: Download the publication gate
+        if: steps.huggingface-sync.outputs.enabled == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: docs-verifier-${{ github.sha }}
+          path: docs-verifier
+
+      - name: Reject a superseded Hugging Face candidate
+        if: steps.huggingface-sync.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python docs-verifier/check_publication_candidate.py --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"
+
       - name: Sync the built site to Hugging Face
         if: steps.huggingface-sync.outputs.enabled == 'true'
         shell: bash
@@ -154,8 +187,8 @@ jobs:
           set -euo pipefail
           test -n "$HF_TOKEN"
           test -d "$SUBDIRECTORY"
-          uvx hf repo create "$HF_REPO_ID" --repo-type "$REPO_TYPE" --exist-ok --space-sdk "$SPACE_SDK"
-          uvx hf upload "$HF_REPO_ID" "$SUBDIRECTORY" \
+          uvx --from huggingface-hub==2.7.0 hf repos create "$HF_REPO_ID" --repo-type "$REPO_TYPE" --exist-ok --space-sdk "$SPACE_SDK"
+          uvx --from huggingface-hub==2.7.0 hf upload "$HF_REPO_ID" "$SUBDIRECTORY" \
             --repo-type "$REPO_TYPE" \
             --exclude='.git*' \
             --exclude='.github*' \
@@ -164,11 +197,14 @@ jobs:
 
   deploy:
     needs: build
-    if: ${{ (inputs.deploy || github.event_name == 'push') && github.ref == 'refs/heads/main' }}
+    timeout-minutes: 10
+    if: ${{ (inputs.deploy || github.event_name == 'push') && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'pages') }}
     concurrency:
       group: github-pages-deployment
       cancel-in-progress: false
     permissions:
+      actions: read
+      contents: read
       pages: write
       id-token: write
     runs-on: ubuntu-latest
@@ -176,13 +212,38 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Download the publication verifier
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: docs-verifier-${{ github.sha }}
+          path: docs-verifier
+
+      - name: Reject a superseded Pages candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python docs-verifier/check_publication_candidate.py --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
 
+      - name: Download the published candidate for comparison
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: pages-candidate-${{ github.sha }}
+          path: _site
+
+      - name: Verify the independent GitHub Pages URL
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: >-
+          python docs-verifier/check_deployed_site.py --artifact _site
+          --base-url "$PAGES_URL" --attempts 18 --delay-seconds 10
+          --timeout-seconds 10 --cache-buster "$GITHUB_SHA"
+
   docs-prysai-deploy:
     needs: build
-    if: ${{ (github.event_name == 'push' || inputs.deploy) && github.ref == 'refs/heads/main' }}
+    if: ${{ (github.event_name == 'push' || inputs.deploy) && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'docs') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -190,6 +251,7 @@ jobs:
       url: https://docs.prysai.com/llm-playbook/
     permissions:
       actions: read
+      contents: read
     concurrency:
       group: docs-prysai-production
       cancel-in-progress: false
@@ -208,6 +270,11 @@ jobs:
           path: docs-verifier
           github-token: ${{ github.token }}
 
+      - name: Reject a superseded Docs candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python docs-verifier/check_publication_candidate.py --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"
+
       - name: Configure the restricted deployment key
         env:
           DOCS_DEPLOY_SSH_KEY: ${{ secrets.DOCS_DEPLOY_SSH_KEY }}
@@ -220,13 +287,15 @@ jobs:
           chmod 0600 "$HOME/.ssh/known_hosts"
 
       - name: Publish atomically to Docs
-        run: >-
+        shell: bash
+        run: |
+          set -euo pipefail
           tar --create --directory=_site --file=- . |
-          ssh -i "$HOME/.ssh/id_ed25519"
-          -o BatchMode=yes
-          -o StrictHostKeyChecking=yes
-          -o UserKnownHostsFile="$HOME/.ssh/known_hosts"
-          prysai-docs-deploy@docs.prysai.com
+            ssh -i "$HOME/.ssh/id_ed25519" \
+              -o BatchMode=yes \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              prysai-docs-deploy@docs.prysai.com
 
       - name: Verify the public Docs site matches this artifact
         run: >-
@@ -237,3 +306,27 @@ jobs:
           --delay-seconds 10
           --timeout-seconds 10
           --cache-buster "${{ github.sha }}"
+
+  publication-summary:
+    if: always()
+    needs: [build, deploy, docs-prysai-deploy, sync-huggingface]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report each publication surface separately
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          PAGES_RESULT: ${{ needs.deploy.result }}
+          DOCS_RESULT: ${{ needs.docs-prysai-deploy.result }}
+          HF_RESULT: ${{ needs.sync-huggingface.result }}
+        run: |
+          {
+            echo "## Publication results for $GITHUB_SHA"
+            echo "| Surface | Result |"
+            echo "| --- | --- |"
+            echo "| Build and main checks | $BUILD_RESULT |"
+            echo "| GitHub Pages and public byte check | $PAGES_RESULT |"
+            echo "| Docs and public byte check | $DOCS_RESULT |"
+            echo "| Optional Hugging Face job (see its configuration result) | $HF_RESULT |"
+            echo ""
+            echo "A skipped surface was not published. Retry only the failed surface with workflow_dispatch target."
+          } >> "$GITHUB_STEP_SUMMARY"
