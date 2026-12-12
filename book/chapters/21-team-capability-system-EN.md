@@ -52,6 +52,42 @@ Shared language gives members the same terms. The method layer defines bounded i
 
 The ability to use is not the ability to modify; the ability to modify is not the ability to release. If scope, target, approver, or rollback is unclear, the decision is `blocked`.
 
+### Write a delegation contract before choosing an approval policy
+
+When a team delegates routine updates, a grant needs a target, duration and
+enforceable limits. The RFD report's distinction between restoring state and
+cancelling an unsent action helps identify which recovery promise is possible.
+Its assumptions and modeled results are examined in the
+[research case](15-research-track-EN.md#worked-case-inspect-agent-research-before-adopting-a-policy).
+
+For a fictional record-review exercise, add these fields to the permission
+matrix. The example is a proposed contract; it grants no access:
+
+| Contract field | Example and check |
+| --- | --- |
+| Authorizer and expiry | A named task owner grants access for one exercise run; missing or expired authority blocks execution |
+| Target and allowed fields | Only record `demo-17` in a disposable copy; only its `status` field may change |
+| Limits and exceptions | At most three writes; a different record, ambiguous match or external send must stop |
+| Evidence before action | Read the current record and version; compare them with the approved proposal |
+| Evidence after action | Save before/after state, the accepted version, action ID and independent read-back result |
+| Revocation | Check the current grant revision when accepting the action; a queued action cannot reuse a revoked grant |
+| Recovery owner | A named role compares before/after/current state and restores only fields that do not conflict with later edits |
+
+Classify the proposed effect before writing a recovery instruction:
+
+- **Local record write:** restore the affected field if its current value and
+  version still match the agent's change; otherwise record a conflict.
+- **Queued external reply:** cancel while it is unsent and verify the receipt.
+  Once dispatched, treat the external effect as a separate incident.
+- **Uncertain delivery:** retain `unknown`, check the provider's status and
+  deduplication guarantees, and stop blind retries.
+
+Test the contract by revoking the grant while an update is queued, then by
+adding a later human edit before undo. Acceptance requires the first action
+to remain blocked and the later edit to survive. Record any implementation
+test as `not_run` until executed. Reversibility helps define recovery; the
+task owner's explicit grant defines authority.
+
 ## Action: define the minimum capability-package contract
 
 Use a checkable directory. Teams may rename files, but must retain the responsibilities:

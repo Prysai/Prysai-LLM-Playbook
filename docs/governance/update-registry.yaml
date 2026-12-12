@@ -88,7 +88,7 @@
     },
     {
       "area": "sources-and-licenses",
-      "canonical_paths": ["docs/sources/asset-register.md", "docs/sources/archive-audit-2026-08-09.json"],
+      "canonical_paths": ["docs/research/piko-agent-papers-evidence-review-2026-12-12.md", "docs/sources/asset-register.md", "docs/sources/archive-audit-2026-08-09.json"],
       "owner": "source-maintainer",
       "triggers": ["new-archive", "upstream-license-change", "adaptation-request", "dependency-change"],
       "required_inputs": ["source", "license", "attribution", "scope", "hash", "distribution-decision"],

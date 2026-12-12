@@ -2,6 +2,7 @@
 
 - [December platform source recheck](platform-source-recheck-2026-12-11.md) — Grok Bot account, mobile, approval, and evidence-row review; DeepSeek package runtime requirements.
 - [December Codex source recheck](codex-maintenance-source-recheck-2026-12-11.md) — model retirement and positioning, current versus Legacy Cloud credentials, and historical claim disposition.
+- [Piko agent papers: evidence review](piko-agent-papers-evidence-review-2026-12-12.md) — related-party preprints on bounded context, memory forgetting and reversible delegation, with source scope, counterexamples and original teaching applications.
 
 `docs/research/` stores dated, source-backed records that inform the book and
 site. It includes official product facts, structure studies, public user
