@@ -345,3 +345,13 @@ and near-neighbour routing fixtures; preserve sensitive-input, untrusted-text,
 conflict, freshness, and no-authority-widening boundaries; and reject a
 premature Skill or runtime claim. They do not run a model, evaluate a security
 control, establish routing behavior, or add a public Skill.
+
+
+`audit_plain_language.py` inventories existing Reader Markdown paths and emits
+read-only prose review hints. Use `--json` for locale, path, source line, and
+excerpt. It excludes code, metadata, headings/tables, quoted teaching examples,
+inline code, and link destinations. Its stock-opening, paragraph-length, and
+possible-English-residue signals are not errors, AI detection, fluency scores,
+or comparable language rankings. `test_audit_plain_language.py` checks those
+exclusions, source-line reporting, alias deduplication, read-only behavior, and
+invalid/missing inventory paths. See the [audit and pilot review](../docs/quality/plain-language-audit-2026-12-12.md).

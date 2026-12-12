@@ -82,3 +82,5 @@ Authoritative fact URLs have a separate weekly, report-only audit governed by
 network observations back to claim IDs and categorizes failures. HTTP success
 does not refresh claim semantics or close Q-007; the staged rollout must first
 accumulate evidence about false positives and retry behavior.
+
+- [Plain-language audit and eight-language route review](plain-language-audit-2026-12-12.md) — Reader-wide heuristic triage and one route reviewed across eight languages; AI-assisted candidates with human language review pending.
