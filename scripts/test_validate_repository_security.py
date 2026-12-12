@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import copy
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from io import StringIO
 import json
 import os
 import subprocess
 import tempfile
 import textwrap
 from pathlib import Path
+from unittest.mock import patch
 
 import validate_repository_security as policy
 
@@ -743,6 +746,92 @@ permissions:
             large_text.write_text("x" * (1_000_001) + "\nsk-" + ("a" * 24), encoding="utf-8")
             errors = policy.secret_scan([large_text])
         require(any("credential-shaped value" in error for error in errors), "large text file was skipped by the scan")
+        fixtures += 1
+
+        # Exercise every diagnostic producer, including values no token regex knows.
+        diagnostic_sources = {
+            "load_policy": "policy",
+            "validate_policy": "policy",
+            "validate_workflows": "workflows",
+            "candidate_files": "candidate-files",
+            "secret_scan": "sensitive-files",
+            "validate_contributor_docs": "contributor-docs",
+            "validate_site_csp": "site-csp",
+        }
+        hidden_values = [
+            "sk-" + ("b" * 24),
+            "opaque-fixture-" + "unrecognized-format",
+            "short-" + "value",
+        ]
+        diagnostics = [
+            "candidate/" + hidden_values[0] + ".md: invalid candidate",
+            "cannot read " + hidden_values[1] + "\n" + hidden_values[2],
+        ]
+        for failing_source, stage in diagnostic_sources.items():
+            returns = {
+                "load_policy": ({}, []),
+                "validate_policy": [],
+                "validate_workflows": (3, []),
+                "candidate_files": ([], []),
+                "secret_scan": [],
+                "validate_contributor_docs": [],
+                "validate_site_csp": [],
+            }
+            if failing_source == "load_policy":
+                returns[failing_source] = (None, diagnostics)
+            elif failing_source in {"validate_workflows", "candidate_files"}:
+                returns[failing_source] = (3 if failing_source == "validate_workflows" else [], diagnostics)
+            else:
+                returns[failing_source] = diagnostics
+            output, error_output = StringIO(), StringIO()
+            with ExitStack() as stack:
+                mocks = {
+                    name: stack.enter_context(patch.object(policy, name, return_value=value))
+                    for name, value in returns.items()
+                }
+                stack.enter_context(redirect_stdout(output))
+                stack.enter_context(redirect_stderr(error_output))
+                exit_code = policy.main()
+            rendered = output.getvalue()
+            require(exit_code == 1, "diagnostic failure did not preserve the failure exit code")
+            require(
+                rendered.splitlines() == [
+                    "REPOSITORY_SECURITY_POLICY_FAILED",
+                    "error_count=2",
+                    f"stage={stage} error_count=2",
+                    "details=redacted; inspect validator return values in a trusted local checkout",
+                ],
+                "failure output did not retain only the safe marker, counts and stage",
+            )
+            require(
+                not any(value in rendered + error_output.getvalue() for value in hidden_values),
+                "failure reporting disclosed a synthetic sensitive value",
+            )
+            require(not error_output.getvalue(), "failure reporting unexpectedly wrote to stderr")
+            require(
+                mocks["secret_scan"].call_count == (0 if failing_source == "candidate_files" else 1),
+                "candidate-list failures changed the scan prerequisite",
+            )
+            fixtures += 1
+
+        # A clean run must retain its established success output and exit status.
+        output = StringIO()
+        with (
+            patch.object(policy, "load_policy", return_value=({}, [])),
+            patch.object(policy, "validate_policy", return_value=[]),
+            patch.object(policy, "validate_workflows", return_value=(3, [])),
+            patch.object(policy, "candidate_files", return_value=([Path("demo.md")], [])),
+            patch.object(policy, "secret_scan", return_value=[]),
+            patch.object(policy, "validate_contributor_docs", return_value=[]),
+            patch.object(policy, "validate_site_csp", return_value=[]),
+            redirect_stdout(output),
+        ):
+            exit_code = policy.main()
+        require(exit_code == 0, "clean validation did not preserve its success exit code")
+        require(
+            output.getvalue() == "REPOSITORY_SECURITY_POLICY_OK workflows=3 candidate_files=1 host_ruleset=active\n",
+            "clean validation output changed",
+        )
         fixtures += 1
     except AssertionError as exc:
         print("REPOSITORY_SECURITY_POLICY_TESTS_FAILED")
