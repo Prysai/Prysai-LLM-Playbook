@@ -7,6 +7,7 @@ the project can honestly claim.
 
 - [Skill quality standard](skill-quality-standard.md)
 - [December documentation maintenance audit](maintenance-content-audit-2026-12-11.md) — scoped source corrections, overdue-review inventory, and remaining evidence boundaries
+- [December publication recovery](publication-sync-recovery-2026-12-11.md) — separate Docs/Pages repairs, current-main artifact checks, and automatic publication policy
 - [Evaluation framework](evaluation-framework.md)
 - [Current-state review](current-state-review-2026-08-09.md)
 - [September public baseline and maintenance review](public-baseline-and-maintenance-review-2026-09-10.md) — historical public `main` evidence and remaining blockers at that date
