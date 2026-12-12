@@ -6,6 +6,10 @@ Accepted. The repository security policy remains `candidate`; this decision
 narrows the deployment job's code and credential boundary but does not certify
 the external deployment host.
 
+Publication authorization and token permissions were subsequently updated by
+[ADR-0054](0054-automatic-reviewed-main-publication.md). The single-artifact,
+no-checkout deployment boundary remains in force.
+
 ## Date
 
 2026-08-18
