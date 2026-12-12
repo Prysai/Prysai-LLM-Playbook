@@ -266,6 +266,7 @@ jobs:
     needs: build
     permissions:
       actions: read
+      contents: read
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
@@ -277,6 +278,7 @@ jobs:
           name: docs-verifier-${{ github.sha }}
           path: docs-verifier
           github-token: ${{ github.token }}
+      - run: python docs-verifier/check_publication_candidate.py --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"
       - run: python docs-verifier/check_deployed_site.py --artifact _site
   another-job:
     runs-on: ubuntu-latest
@@ -306,7 +308,7 @@ jobs:
         )
         fixtures += 1
         workflow_wide_concurrency = pages_workflow.replace(
-            "# Keep concurrency at the publication boundary. The Docs job is protected by\n# a required environment review and must not hold the build, Pages, or\n# Hugging Face jobs in a workflow-wide queue.\n",
+            "# Keep concurrency at each publication boundary. Reviewed main commits publish\n# automatically after their own quality/security runs pass; no second Docs\n# review may hold unrelated publication jobs in a workflow-wide queue.\n",
             "concurrency:\n  group: pages\n  cancel-in-progress: false\n",
         )
         require(
@@ -321,6 +323,36 @@ jobs:
         require(
             any("must not filter paths" in error for error in policy.validate_pages_post_merge_orchestration(filtered_main_push, "pages.yml")),
             "Pages workflow with a post-merge path filter was accepted",
+        )
+        fixtures += 1
+
+        missing_publication_gate = pages_workflow.replace(
+            "python scripts/check_publication_candidate.py", "echo gate removed", 1
+        )
+        require(
+            bool(policy.validate_pages_post_merge_orchestration(missing_publication_gate, "pages.yml")),
+            "automatic publication without exact-main quality/security gate was accepted",
+        )
+        fixtures += 1
+
+        missing_docs_gate = secure_docs_deploy.replace(
+            'python docs-verifier/check_publication_candidate.py --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"',
+            "echo gate removed",
+        )
+        require(
+            bool(policy.validate_docs_deploy_workflow(missing_docs_gate, "pages.yml")),
+            "Docs publication without a final exact-main check was accepted",
+        )
+        fixtures += 1
+
+        late_docs_gate = secure_docs_deploy.replace(
+            "      - run: python docs-verifier/check_publication_candidate.py",
+            "      - name: Configure the restricted deployment key\n        run: echo fixture\n"
+            "      - run: python docs-verifier/check_publication_candidate.py",
+        )
+        require(
+            any("before configuring" in error for error in policy.validate_docs_deploy_workflow(late_docs_gate, "pages.yml")),
+            "Docs gate after secret configuration was accepted",
         )
         fixtures += 1
 
@@ -500,11 +532,11 @@ permissions:
         fixtures += 1
 
         extra_docs_permission = secure_docs_deploy.replace(
-            "      actions: read\n",
-            "      actions: read\n      contents: write\n",
+            "      contents: read\n",
+            "      contents: write\n",
         )
         require(
-            any("exactly actions: read" in error for error in policy.validate_docs_deploy_workflow(extra_docs_permission, "pages.yml")),
+            any("exactly actions: read and contents: read" in error for error in policy.validate_docs_deploy_workflow(extra_docs_permission, "pages.yml")),
             "Docs deployment with an additional write permission was accepted",
         )
         fixtures += 1
