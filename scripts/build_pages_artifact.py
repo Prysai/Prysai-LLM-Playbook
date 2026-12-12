@@ -131,10 +131,15 @@ VERSIONED_SITE_ASSETS = (
 def asset_versions() -> dict[str, str]:
     """Return short content fingerprints for browser-cached public assets."""
 
-    return {
+    versions = {
         name: hashlib.sha256((ROOT / "site" / name).read_bytes()).hexdigest()[:16]
         for name in VERSIONED_SITE_ASSETS
     }
+    # The published app embeds the index URL. Hash those rewritten bytes so
+    # search-only edits also invalidate a browser's cached search loader.
+    app = versioned_asset_references((ROOT / "site/app.js").read_text(encoding="utf-8"), versions)
+    versions["app.js"] = hashlib.sha256(app.encode("utf-8")).hexdigest()[:16]
+    return versions
 
 
 def versioned_asset_references(text: str, versions: dict[str, str]) -> str:

@@ -23,16 +23,15 @@ comprobación responde realmente a la pregunta.
 
 El Lab 001 pide un proyecto descartable, una fuente real de comandos y un
 cambio acotado en el README. Esas condiciones son adecuadas cuando ya trabajas
-con un proyecto, pero el primer paso práctico puede sentirse circular: quien
-empieza todavía no tiene un proyecto seguro ni sabe en qué fuente de comandos
-puede confiar.
+con un proyecto, pero pueden crear un círculo vicioso al empezar: todavía no
+tienes un proyecto seguro ni sabes en qué fuente de comandos confiar.
 
 ## Concepto
 
 Un fixture separa la *práctica del método* de la búsqueda de un proyecto
 adecuado. Es sintético, local y descartable. El único cambio previsto es una
 corrección del README; el comprobador solo lee ese archivo y comunica un
-resultado pequeño. Así puedes ver una condición de aceptación sin necesitar
+resultado de alcance limitado. Así sabes qué debe cumplir el resultado, sin necesitar
 una cuenta, red, instalación, Git, commit, push, publicación ni datos
 personales.
 
@@ -69,7 +68,7 @@ El primer resultado opcional debe ser `FIRST_SAFE_CHANGE_FAILED`. Es el estado d
 partida intencional, no una instalación rota. Lee la tarjeta de tarea del
 README del fixture, inspecciona `seed/README.md` y propone el cambio más
 pequeño. Modifica **solo** ese README después de aprobar el plan. Repite la
-misma comprobación manual u opcional. El resultado opcional de paso es
+misma comprobación manual u opcional. Si superas la comprobación opcional, el resultado es
 `FIRST_SAFE_CHANGE_OK`.
 
 Si Python no está disponible, no instales un entorno de ejecución ni sustituyas otro
@@ -80,8 +79,8 @@ vista web de GitHub como si fuera una zona de pruebas local.
 
 ## Puente de web coding: un cambio visible en un navegador real
 
-Si tu siguiente objetivo es el web coding, no empieces con «construye un sitio
-completo». Usa el [sandbox de Product Context](../../examples/skill-sandbox/product-context-real-estate/README-ES.md)
+Si tu siguiente objetivo es programar para la web, no empieces con «construye
+un sitio completo». Usa el [sandbox de Product Context](../../examples/skill-sandbox/product-context-real-estate/README-ES.md)
 como página estática descartable. Solo contiene texto ficticio: no hay anuncios
 reales, formulario, analítica, API ni imágenes externas.
 
@@ -99,9 +98,9 @@ python -m http.server 4182
 Abre `http://127.0.0.1:4182/` en un navegador. Comprueba el título, la frase nueva,
 el encabezado que no cambió, los enlaces, la consola y un viewport de 390px. Si no
 están claros el comando, el archivo o el resultado del navegador, detente; no
-instales un runtime para este ejercicio.
+instales un entorno de ejecución para este ejercicio.
 
-Conserva este recibo breve:
+Guarda este breve registro:
 
 ```text
 sandbox: <directorio copiado>
@@ -119,7 +118,7 @@ valor del producto. Para el ciclo completo, continúa con el
 
 ## Evidencia
 
-Conserva únicamente este recibo breve:
+Guarda únicamente este breve registro:
 
 ```text
 sandbox: <ruta de la copia de trabajo>
@@ -142,7 +141,7 @@ aprendido el método.
 ## Fallo y caso límite
 
 No modifiques el comprobador, el archivo de aceptación ni ninguna otra ruta para
-obtener un paso. Si el arreglo propuesto requiere una instalación, una llamada
+superar la comprobación. Si el arreglo propuesto requiere una instalación, una llamada
 de red, un secreto, una cuenta, una operación de repositorio o un segundo
 archivo, detente. Es una decisión nueva, no parte de este fixture.
 
@@ -150,12 +149,12 @@ archivo, detente. Es una decisión nueva, no parte de este fixture.
 
 1. ¿Qué parte de la condición de aceptación era observable antes de editar?
 2. ¿Qué prueba la diferencia final que no prueba un mensaje seguro de “hecho”?
-3. ¿Qué hecho de un proyecto real tendrás que establecer antes de repetir este
+3. ¿Qué tendrás que comprobar en un proyecto real antes de repetir este
    patrón en el Lab 001?
 
 ## Continuar
 
-El siguiente elemento registrado es [Lab 001: realizar un cambio seguro de
+Continúa con [Lab 001: realizar un cambio seguro de
 README](../labs/lab-001-first-safe-task-ES.md). Su traducción española todavía está en preparación y sigue en estado
 `draft / not_run`. Esta ruta contiene una práctica completa por sí misma; no
 te enviará silenciosamente a otra lengua ni presentará una fuente inglesa como
@@ -164,7 +163,7 @@ una traducción terminada.
 ## Estado y límites
 
 Esta ruta sigue siendo `candidate / not_run` para aprendices. Las pruebas del
-repositorio solo comprueban la forma del fixture y el comportamiento de paso o
+repositorio solo comprueban la forma del fixture y el comportamiento de éxito o
 fallo declarado por el comprobador. No observan a un aprendiz, no invocan
 Codex ni otro modelo, no comparan productos, no prueban transferencia y no
 validan un comando de proyecto real.
