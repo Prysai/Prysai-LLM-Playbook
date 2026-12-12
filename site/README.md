@@ -69,6 +69,11 @@ and high-confidence credential signatures. The project-root entry uses the same
 the local `/site/` route useful for development and prevents static hosts from
 treating fragment navigation as a directory request.
 
+Public asset URLs include content fingerprints. The `app.js` fingerprint is
+computed after inserting the search index's fingerprint into its lazy loader.
+This makes a search-only content update change both URLs, so a cached loader
+can discover the new index. Unrelated asset URLs remain stable.
+
 Every push to `main` (including a merged pull request) runs the workflow. It
 builds the artifact and requests a GitHub Pages deployment. GitHub Pages must
 remain enabled in the repository settings for the deployment job to publish
