@@ -312,6 +312,39 @@ official root-cause findings. See the
 especially WF-08—WF-11. This named-product example is outside the universal
 owner range above.
 
+### Check whether a deleted fact can return
+
+“The row was deleted” and “the system no longer uses the fact” need different
+evidence. The MFPM report examines how a stale replica or late extractor can
+restore withdrawn memory. Its benchmark scope and prototype boundaries are
+recorded in the [research case](15-research-track-EN.md#worked-case-inspect-agent-research-before-adopting-a-policy).
+
+Use a fictional fact and map each place that can still supply it. Record its
+deletion and source revision in a versioned deletion record, called a deletion
+barrier here, so later updates can be checked against the withdrawal:
+
+| Possible source | What to test after deletion | Useful failure evidence |
+| --- | --- | --- |
+| Offline document or device snapshot | Submit stale state against the current deletion/version barrier | Rejection/rebase receipt; accepting an old document is a separate failure from deleting its original row |
+| In-flight background extraction | Complete a job started before its source was revoked | Whether commit admission rechecks the source and current deletion state |
+| Retrieval index | Query for the withdrawn fact and nearby active facts | Deleted-fact hits and active recall, scored separately |
+| Rolling summary, pending plan or execution cache | Inspect/invalidate the derived artifact or prevent its reuse | A trace showing the fact is no longer supplied downstream; document deletion alone is insufficient |
+
+Include a benign offline edit in the test. A policy that blocks every stale
+memory push may prevent resurrection while also pausing useful work until a
+refresh. Record both outcomes. Then add a fresh user message that states a
+similar preference: decide under the current policy whether it is intentional
+relearning, rather than treating every semantic resemblance as a replay.
+
+For snapshot recovery, also compare **before**, **after** and **current** state.
+If a human changed a field after the agent's write, a blind restore can destroy
+valid work. Preserve the newer edit and reconcile the conflict. An external
+send has a different boundary: cancellation requires an unsent item and a
+receipt; an ambiguous delivery result remains unknown until checked.
+
+These are tests to design, not observations of this system. Use only fictional
+data in the exercise, and report `not_run` until the declared test is executed.
+
 ## Experiment: audit a completion claim
 
 **Experiment status:** `not_run`.
