@@ -69,7 +69,8 @@ def prose_blocks(text: str) -> list[tuple[int, str]]:
             result.append((first, " ".join(paragraph)))
             paragraph.clear()
 
-    for number, line in enumerate(text.splitlines(), 1):
+    lines = text.splitlines()
+    for number, line in enumerate(lines, 1):
         stripped = line.strip()
         if metadata:
             if stripped in {"---", "..."}:
@@ -83,9 +84,13 @@ def prose_blocks(text: str) -> list[tuple[int, str]]:
             continue
         if not seen_content and not stripped:
             continue
-        if not seen_content and stripped == "---":
+        if (not seen_content and stripped == "---" and number < len(lines)
+                and re.match(r"^[A-Za-z_][\w-]*:\s", lines[number])):
             metadata = True
             seen_content = True
+            continue
+        if stripped in {"---", "***", "___"}:
+            flush()
             continue
         seen_content = True
         fence_match = re.match(r"^\s*(`{3,}|~{3,})", line)

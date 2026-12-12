@@ -36,6 +36,7 @@ It is worth noting that this is the only prose signal.
     assert prose_blocks(front_matter) == [(7, "Actual prose.")], "identity-prefixed front matter leaked into prose"
     after_title = "<!-- content_id: fictional -->\n\n# Lab title\n\n---\nid: fixture\ngoal: " + "x" * 1000 + "\n---\n\nActual prose."
     assert prose_blocks(after_title) == [(10, "Actual prose.")], "lab contract below its title leaked into prose"
+    assert prose_blocks("# Title\n\n---\n\nActual prose.") == [(5, "Actual prose.")], "a thematic break hid real prose"
     items = "\n".join("- " + "a" * 300 for _ in range(4))
     assert len(prose_blocks(items)) == 4, "distinct list items were merged into a fake dense paragraph"
     assert prose_blocks("1. First line\n   continuation\n2. Second item") == [(1, "First line continuation"), (3, "Second item")]
