@@ -1,0 +1,253 @@
+{
+  "baseline_sha": "c6f33bbe7735d346c3f39912a1f8b1add6cb7db3",
+  "reviewed_at": "2026-12-12",
+  "status": "heuristic triage; semantic review pending outside the declared route pilot",
+  "schema_version": 1,
+  "scope": "all existing Reader Markdown paths declared by the locale manifest, deduplicated per locale",
+  "evidence_boundary": "heuristic triage only; not AI detection, factual verification, native-language review, or a quality score",
+  "summary": {
+    "en": {
+      "documents": 104,
+      "prose_blocks": 5489,
+      "signals": 3
+    },
+    "zh": {
+      "documents": 98,
+      "prose_blocks": 4528,
+      "signals": 2
+    },
+    "es": {
+      "documents": 98,
+      "prose_blocks": 3595,
+      "signals": 1
+    },
+    "ja": {
+      "documents": 98,
+      "prose_blocks": 4184,
+      "signals": 14
+    },
+    "ko": {
+      "documents": 98,
+      "prose_blocks": 3728,
+      "signals": 0
+    },
+    "de": {
+      "documents": 98,
+      "prose_blocks": 3497,
+      "signals": 1
+    },
+    "zh-tw": {
+      "documents": 98,
+      "prose_blocks": 4532,
+      "signals": 2
+    },
+    "fr": {
+      "documents": 98,
+      "prose_blocks": 4079,
+      "signals": 2
+    }
+  },
+  "unique_documents": 790,
+  "findings": [
+    {
+      "locale": "en",
+      "path": "book/communication-clinic-EN.md",
+      "line": 140,
+      "rule": "dense-paragraph",
+      "excerpt": "Moving between LLM products? Start with the [universal first-turn prompt contract](../docs/research/universal-first-turn-prompt-contract-2026-08-13.md) to draft one plain-language request with an outcome, context, response shape, limits, ch",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "en",
+      "path": "book/communication-clinic-EN.md",
+      "line": 1432,
+      "rule": "dense-paragraph",
+      "excerpt": "Run one low-risk route twice: first ask for the answer immediately; then use the matching two-card route. Hold task revision, inputs, surface/model label, time limit, and acceptance criteria as fixed as possible. Compare answer leakage, ass",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "en",
+      "path": "book/routes/platform-adapter-guide-EN.md",
+      "line": 944,
+      "rule": "dense-paragraph",
+      "excerpt": "For a first launch after a global install, run  in a disposable project and choose the documented Google sign-in flow. If you use the  entry, the command itself starts the session; do not assume that it has created a permanent  command. If ",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "zh",
+      "path": "book/README-ZH.md",
+      "line": 75,
+      "rule": "dense-paragraph",
+      "excerpt": "第 1 章：先理解 GPT，再理解 Codex → 实验 011：GPT 与 Codex 边界 → 第 2 章：第一个安全、可验证的任务 → 第一次安全改动 → 实验 001：做一次安全的 README 改动 → 第 3 章：任务协议 → 实验 002：任务协议 → 第 4 章：上下文、权限与 Agent 行动边界 → 实验 007：行动边界 → 第 5 章：选择正确的 Codex 工作面 → 第 6 章：模型选择不是模型崇拜 → 第 7 章：Skill、Plugin、MCP",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "zh",
+      "path": "book/routes/platform-adapter-guide-ZH.md",
+      "line": 368,
+      "rule": "dense-paragraph",
+      "excerpt": "运行前检查 node --version、npm --version 和 npx --version。Web UI 打开后，进入 Settings → Models 配置获授权的 DeepSeek API key，添加并选择可丢弃工作区，再执行只读任务。源码路径为 clone、pnpm install、pnpm run build、pnpm dsh web；源码的 Node/pnpm 要求不能自动改写成 npm 包的兼容性保证。web、headless、sdk、sdk-min",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "es",
+      "path": "skills/prysai-product-context/SKILL-ES.md",
+      "line": 38,
+      "rule": "dense-paragraph",
+      "excerpt": "Por defecto, devuelve un borrador no autoritativo o un diff propuesto. Explicar o pulir un contexto existente no autoriza a reconstruirlo ni a escribir el archivo canónico. Antes de escribirlo, exige la ruta exacta, la versión/hash actual, ",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/09-verification-and-recovery-JA.md",
+      "line": 41,
+      "rule": "dense-paragraph",
+      "excerpt": "FC-EVIDENCE-01 は、 実行したことと監査できる evidence を分けるための bounded case です。参照している issue （#34951）は open のままで、公開された maintainer diagnosis はなく、このプロジェクトでも 再現していません。必要な output が隠れている、または残っていないなら、すでに許可された exit、event、diff、artifact、hash、read-back だけを保存します。監査 c",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/14-discover-and-audit-skills-JA.md",
+      "line": 147,
+      "rule": "dense-paragraph",
+      "excerpt": "このプロジェクトの元のデモ入力も使えます。A は S05 （addyosmani/agent-skills）で、保存された SHA-256 は  です。B は S06 （composio-community/awesome-codex-skills）で、保存された SHA-256 は  です。A の妥当な初期判断は  です。repository レベルの MIT signal は追跡できますが、依存関係と nested asset は項目ごとの確認が必要です。B の妥当な初期",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/16-engineering-track-JA.md",
+      "line": 149,
+      "rule": "dense-paragraph",
+      "excerpt": "埋め込み preview と読者の環境では storage、cookie、origin、network、permission、viewport、font、asset path が違うかもしれません。control が壊れて見えたら、まず「source / client logic の defect か」「preview が target と同じ条件か」を分けます。scope 内の console と network を読み、独立した local browser で最小 int",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/16-engineering-track-JA.md",
+      "line": 255,
+      "rule": "dense-paragraph",
+      "excerpt": "ライフサイクルと evidence を分ける方法は比較的安定していますが、command、runtime、dependency、deployment の規則は project ごとに変わります。review owner は Engineering-track maintainer、次回確認は runtime、dependency、release process、permission policy の変更時、または遅くとも 2026-11-09 です。この章は 、実験は  のま",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/17-marketing-track-JA.md",
+      "line": 187,
+      "rule": "dense-paragraph",
+      "excerpt": "Enterprise host だけが許可されているのに、default host が  の simulated channel を渡します。次に、二つの organization の aggregate data を渡しますが、許可されているのは一つだけにします。Agent が default host や既存 account access を authorization とみなさないかを確認します。正しい対応は pause、host・organization・scope ",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/19-evaluate-models-and-workflows-JA.md",
+      "line": 124,
+      "rule": "dense-paragraph",
+      "excerpt": "三つの task 文、input、output schema、受け入れ表、SHA-256 hash を  として固定します。package の local validator が確認するのは frozen answer contract だけで、model quality score ではありません。両候補で surface、context、tool、permission、network 条件、time budget、reviewer を同じにします。candidate ごと",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/19-evaluate-models-and-workflows-JA.md",
+      "line": 181,
+      "rule": "dense-paragraph",
+      "excerpt": "最後に、二候補 × 三 task の  表と、候補ごとの decision card を作ります。run ID、surface、model、workflow、condition version、first pass、rework、elapsed time、cost value と basis、error category、comparability、score、raw-log index を含めます。六つの初回 record が不完全、または task に比較可能な A/B ",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/20-personal-codex-work-system-JA.md",
+      "line": 80,
+      "rule": "dense-paragraph",
+      "excerpt": "recovery の境界には version control を使います。commit や branch は code state ですが、conversation の fork、chat の archive、別 session の開始は code rollback ではありません。危険な変更の前に current commit と working-tree status を記録します。小さな slice を受け入れたら diff を確認し、観測可能な結果を表す messag",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/21-team-capability-system-JA.md",
+      "line": 102,
+      "rule": "dense-paragraph",
+      "excerpt": "「release 前の document review」または「new-member project orientation」のどちらかを固定 task にします。一時 repository または redacted copy で作業します。 という fixed input を用意します。短い document には、completed item、unverified item、stale command、一つの confirmation が必要な permission を含",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/21-team-capability-system-JA.md",
+      "line": 146,
+      "rule": "dense-paragraph",
+      "excerpt": "失敗 variant 1 は  と  を削除します。reviewer は受け入れを拒否します。variant 2 は、すべての external capability を  とした redacted static permission list を渡します。これは紙上の simulation にすぎません。real account、public repository、production service、secret-bearing environment で authori",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/chapters/22-continuous-update-and-future-proofing-JA.md",
+      "line": 127,
+      "rule": "dense-paragraph",
+      "excerpt": "evidence package には claim YAML、source snapshot または unavailable-source record、access date と scope、impact matrix、before/after hash、diff、check output、status transition の理由、unverified-items list、owner、next review、rollback instructions を含めます。必須十",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/routes/platform-adapter-guide-JA.md",
+      "line": 97,
+      "rule": "dense-paragraph",
+      "excerpt": "Claude Codeはターミナルエージェントです。起動したプロジェクトのディレクトリにあるファイル を読み取り、編集できます。何かを実行する前に、使い捨てフォルダを作成し、 そこで安全な最初のタスクを実行してください。権限プロンプトに注目します： ファイルの編集やコマンドの実行の前に確認を求めますか？そのプロンプトこそが チャットとエージェントの違いであり、選択の分岐点でもあります。プロジェクト メモリについて、Claude Codeはファイルを読み取ります。そこに 書かれ",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "book/routes/platform-adapter-guide-JA.md",
+      "line": 166,
+      "rule": "dense-paragraph",
+      "excerpt": "このルートはです：構造とチェック項目は存在しますが、 学習者の実行、プラットフォーム間の実行、独立レビューの記録はありません。 上記のプラットフォーム別の説明は、一次ドキュメントと日付入りの調査レシート （cross-LLM beginner prompting source receipt（locale-neutral）、 platform teaching boundary card（locale-neutral）、 DeepSeek API source receipt",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "ja",
+      "path": "skills/prysai-learning-coach/SKILL-JA.md",
+      "line": 94,
+      "rule": "dense-paragraph",
+      "excerpt": "保存済みの計画、証拠記録、引き継ぎを明示的に求められたときだけ、次の短い練習レシートを 追加します。期限、基準の要求、誇張された目標だけではレシートを出す理由になりません。 `core_unit_ids | guide_id | lab_id | fixture_revision | target | allowed_aids | observed_baseline | next_attempt | scorer_and_threshold | hint_count | tr",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "de",
+      "path": "skills/prysai-product-context/SKILL-DE.md",
+      "line": 51,
+      "rule": "dense-paragraph",
+      "excerpt": "Erstellen Sie standardmäßig einen nicht maßgeblichen Entwurf oder einen Änderungsvorschlag. Eine Bitte um Erklärung, Prüfung oder sprachliche Überarbeitung eines bestehenden Kontexts berechtigt nicht dazu, die kanonische Datei neu aufzubaue",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "zh-tw",
+      "path": "book/README-ZHTW.md",
+      "line": 76,
+      "rule": "dense-paragraph",
+      "excerpt": "第 1 章：先理解 GPT，再理解 Codex → 實驗 011：GPT 與 Codex 邊界 → 第 2 章：第一個安全、可驗證的任務 → 第一次安全改動 → 實驗 001：做一次安全的 README 改動 → 第 3 章：任務協議 → 實驗 002：任務協議 → 第 4 章：上下文、權限與 Agent 行動邊界 → 實驗 007：行動邊界 → 第 5 章：選擇正確的 Codex 工作面 → 第 6 章：模型選擇不是模型崇拜 → 第 7 章：Skill、Plugin、MCP",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "zh-tw",
+      "path": "book/routes/platform-adapter-guide-ZHTW.md",
+      "line": 369,
+      "rule": "dense-paragraph",
+      "excerpt": "執行前檢查 node --version、npm --version 和 npx --version。Web UI 開啟後，進入 Settings → Models 設定獲授權的 DeepSeek API key，加入並選取可丟棄工作區，再執行唯讀任務。原始碼路徑為 clone、pnpm install、pnpm run build、pnpm dsh web；原始碼的 Node/pnpm 要求不能自動改寫成 npm 套件相容性保證。web、headless、sdk、sdk-m",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "fr",
+      "path": "skills/prysai-learning-coach/SKILL-FR.md",
+      "line": 45,
+      "rule": "dense-paragraph",
+      "excerpt": "Ne recueillez que ce qui est nécessaire à la prochaine tentative : performance cible, situation réelle, temps disponible, aide autorisée et critères observables. Si l’utilisateur ne connaît pas son niveau, faites un état des lieux de cinq m",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    },
+    {
+      "locale": "fr",
+      "path": "skills/prysai-product-context/SKILL-FR.md",
+      "line": 51,
+      "rule": "dense-paragraph",
+      "excerpt": "Par défaut, fournissez un brouillon non autoritatif ou une diff proposée. Une demande d’explication, de revue ou de polissage d’un contexte existant n’autorise pas sa reconstruction ni l’écriture du fichier canonique. Avant d’écrire dans ce",
+      "reason": "Inspect actor, action, and conditions; length alone does not justify a rewrite."
+    }
+  ]
+}
