@@ -990,18 +990,29 @@ def main() -> int:
     if policy is not None:
         errors.extend(validate_policy(policy))
     workflow_count, workflow_errors = validate_workflows()
-    errors.extend(workflow_errors)
     candidates, candidate_errors = candidate_files()
-    errors.extend(candidate_errors)
-    if not candidate_errors:
-        errors.extend(secret_scan(candidates))
-    errors.extend(validate_contributor_docs())
-    errors.extend(validate_site_csp())
+    scan_errors = secret_scan(candidates) if not candidate_errors else []
+    contributor_errors = validate_contributor_docs()
+    csp_errors = validate_site_csp()
 
-    if errors:
+    # Paths, workflow references and exceptions can contain unknown credentials.
+    # Public logs receive only fixed stage names and counts, never diagnostics.
+    stage_counts = {
+        "policy": len(errors),
+        "workflows": len(workflow_errors),
+        "candidate-files": len(candidate_errors),
+        "sensitive-files": len(scan_errors),
+        "contributor-docs": len(contributor_errors),
+        "site-csp": len(csp_errors),
+    }
+    error_count = sum(stage_counts.values())
+    if error_count:
         print("REPOSITORY_SECURITY_POLICY_FAILED")
-        for error in errors:
-            print(f"- {error}")
+        print(f"error_count={error_count}")
+        for stage, count in stage_counts.items():
+            if count:
+                print(f"stage={stage} error_count={count}")
+        print("details=redacted; inspect validator return values in a trusted local checkout")
         return 1
     print(
         "REPOSITORY_SECURITY_POLICY_OK "
