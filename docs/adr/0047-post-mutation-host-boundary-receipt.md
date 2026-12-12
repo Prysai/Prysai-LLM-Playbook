@@ -6,6 +6,10 @@ Accepted. This ADR supersedes the current-state host observation from
 ADR-0044; ADR-0044 remains the historical record of the earlier bypass
 configuration and the decisions made under it.
 
+The Docs environment approval policy in this dated receipt was subsequently
+superseded by [ADR-0054](0054-automatic-reviewed-main-publication.md); the main
+branch and no-bypass protections remain required.
+
 ## Date
 
 2026-08-18
