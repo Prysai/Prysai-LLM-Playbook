@@ -204,12 +204,22 @@ screenshots and traces under a process-specific `.work/browser-smoke/` folder.
 Run the visual checks independently or concurrently when diagnosing race
 conditions; a passing smoke run proves the declared browser contract only.
 
+`check_publication_candidate.py` permits publication only when the candidate
+SHA is still current `main` and its own `quality.yml` and `security-policy.yml`
+push runs completed successfully. It uses a read-only GitHub token, waits at
+most 1,200 seconds in the build job, and rechecks immediately before each
+publisher mutates its host. An older success cannot hide an active rerun.
+It does not approve or merge a pull request. See
+[ADR-0054](../docs/adr/0054-automatic-reviewed-main-publication.md).
+
 `check_deployed_site.py` is the post-publish public-integrity check used by
-the Docs deployment job. It compares the generated discovery files, the
-canonical visual-guide entry, every static locale entry, and route-critical
-Reader assets with the public host using a bounded retry window. It is
-intentionally separate from content,
-translation, learner, and release-readiness evidence. Run it only with an
+both the Docs and GitHub Pages jobs. It compares entry assets and every
+existing Reader document in the locale manifest with the public host. It
+rejects redirects outside the requested publication path, starts at most four
+requests per second by default, and retries only failed paths within the
+configured attempt limit. This avoids flooding the Docs host when checking
+hundreds of documents. It is separate from editorial accuracy, translation,
+learner, and release-readiness evidence. Run it only with an
 explicit artifact and public base URL, for example:
 
 ```powershell
@@ -220,6 +230,12 @@ explicit artifact and public base URL, for example:
   --delay-seconds 10 `
   --cache-buster $env:GITHUB_SHA
 ```
+
+Use the independent `https://prysai.github.io/Prysai-LLM-Playbook/` base URL
+to check Pages. To recover one publisher, dispatch `pages.yml` on current
+`main` with `deploy=true` and `target=docs`, `pages`, or `huggingface`.
+`target=all` publishes all configured surfaces; `deploy=false` builds only.
+An unconfigured Hugging Face job reports `huggingface_sync=not_configured`.
 
 `build_site_search_index.py` generates the dependency-free browser search index
 from canonical content identities and Markdown sources. It deduplicates
@@ -345,3 +361,13 @@ and near-neighbour routing fixtures; preserve sensitive-input, untrusted-text,
 conflict, freshness, and no-authority-widening boundaries; and reject a
 premature Skill or runtime claim. They do not run a model, evaluate a security
 control, establish routing behavior, or add a public Skill.
+
+
+`audit_plain_language.py` inventories existing Reader Markdown paths and emits
+read-only prose review hints. Use `--json` for locale, path, source line, and
+excerpt. It excludes code, metadata, headings/tables, quoted teaching examples,
+inline code, and link destinations. Its stock-opening, paragraph-length, and
+possible-English-residue signals are not errors, AI detection, fluency scores,
+or comparable language rankings. `test_audit_plain_language.py` checks those
+exclusions, source-line reporting, alias deduplication, read-only behavior, and
+invalid/missing inventory paths. See the [audit and pilot review](../docs/quality/plain-language-audit-2026-12-12.md).

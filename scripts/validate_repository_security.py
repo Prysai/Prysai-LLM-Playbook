@@ -77,8 +77,9 @@ DOCS_DEPLOY_REQUIRED_FRAGMENTS = (
     "name: docs-verifier-${{ github.sha }}",
     "path: docs-verifier",
     "python docs-verifier/check_deployed_site.py",
+    'python docs-verifier/check_publication_candidate.py --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"',
 )
-DOCS_DEPLOY_ALLOWED_PERMISSIONS = {"actions": "read"}
+DOCS_DEPLOY_ALLOWED_PERMISSIONS = {"actions": "read", "contents": "read"}
 LEGACY_NODE20_ACTION_PINS = (
     "actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b",
     "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
@@ -97,6 +98,9 @@ PAGES_POST_MERGE_REQUIRED_FRAGMENTS = (
     "group: huggingface-publication",
     "group: github-pages-deployment",
     "group: docs-prysai-production",
+    "python scripts/check_publication_candidate.py",
+    "--wait-seconds 1200",
+    "Verify the independent GitHub Pages URL",
 )
 DOCS_DEPLOY_FORBIDDEN_FRAGMENTS = (
     "actions/checkout@",
@@ -522,8 +526,10 @@ def validate_policy(policy: dict[str, object]) -> list[str]:
     else:
         if deployment_environment.get("name") != "docs-prysai-production":
             errors.append("host_deployment_environment.name must be docs-prysai-production")
-        if deployment_environment.get("required_reviewers") != ["uuzzrm"]:
-            errors.append("host_deployment_environment.required_reviewers must be exactly uuzzrm")
+        if deployment_environment.get("required_reviewers") != []:
+            errors.append("host_deployment_environment.required_reviewers must be empty for automatic publication")
+        if deployment_environment.get("publication_mode") != "automatic_after_main_checks":
+            errors.append("host_deployment_environment.publication_mode must be automatic_after_main_checks")
         if deployment_environment.get("can_admins_bypass") is not False:
             errors.append("host_deployment_environment.can_admins_bypass must be false")
         if deployment_environment.get("deployment_branch_policy") != "custom":
@@ -697,12 +703,16 @@ def validate_docs_deploy_workflow(text: str, label: str) -> list[str]:
     for fragment in DOCS_DEPLOY_FORBIDDEN_FRAGMENTS:
         if fragment in job:
             errors.append(f"{label}: Docs deployment must not execute source/build code beside its secret: {fragment}")
+    candidate_gate = job.find("python docs-verifier/check_publication_candidate.py")
+    secret_setup = job.find("name: Configure the restricted deployment key")
+    if secret_setup >= 0 and (candidate_gate < 0 or candidate_gate > secret_setup):
+        errors.append(f"{label}: Docs candidate must be checked before configuring its deployment key")
     permissions_match = re.search(
         r"(?ms)^    permissions:\s*\n(?P<body>(?:^      [a-z-]+:\s*[a-z-]+\s*$\n?)+)",
         job,
     )
     if not permissions_match:
-        errors.append(f"{label}: Docs deployment must declare exactly actions: read permissions")
+        errors.append(f"{label}: Docs deployment must declare exactly actions: read and contents: read permissions")
     else:
         permissions = dict(
             re.findall(
@@ -712,7 +722,7 @@ def validate_docs_deploy_workflow(text: str, label: str) -> list[str]:
             )
         )
         if permissions != DOCS_DEPLOY_ALLOWED_PERMISSIONS:
-            errors.append(f"{label}: Docs deployment must declare exactly actions: read permissions")
+            errors.append(f"{label}: Docs deployment must declare exactly actions: read and contents: read permissions")
     return errors
 
 
@@ -980,18 +990,29 @@ def main() -> int:
     if policy is not None:
         errors.extend(validate_policy(policy))
     workflow_count, workflow_errors = validate_workflows()
-    errors.extend(workflow_errors)
     candidates, candidate_errors = candidate_files()
-    errors.extend(candidate_errors)
-    if not candidate_errors:
-        errors.extend(secret_scan(candidates))
-    errors.extend(validate_contributor_docs())
-    errors.extend(validate_site_csp())
+    scan_errors = secret_scan(candidates) if not candidate_errors else []
+    contributor_errors = validate_contributor_docs()
+    csp_errors = validate_site_csp()
 
-    if errors:
+    # Paths, workflow references and exceptions can contain unknown credentials.
+    # Public logs receive only fixed stage names and counts, never diagnostics.
+    stage_counts = {
+        "policy": len(errors),
+        "workflows": len(workflow_errors),
+        "candidate-files": len(candidate_errors),
+        "sensitive-files": len(scan_errors),
+        "contributor-docs": len(contributor_errors),
+        "site-csp": len(csp_errors),
+    }
+    error_count = sum(stage_counts.values())
+    if error_count:
         print("REPOSITORY_SECURITY_POLICY_FAILED")
-        for error in errors:
-            print(f"- {error}")
+        print(f"error_count={error_count}")
+        for stage, count in stage_counts.items():
+            if count:
+                print(f"stage={stage} error_count={count}")
+        print("details=redacted; inspect validator return values in a trusted local checkout")
         return 1
     print(
         "REPOSITORY_SECURITY_POLICY_OK "

@@ -5,6 +5,10 @@
 Accepted. This decision changes workflow scheduling only; it does not remove
 the protected Docs environment review or promote any content maturity status.
 
+The separate concurrency groups remain in force. The additional Docs review
+requirement was superseded on 2026-12-11 by the owner-authorized automatic
+reviewed-main policy in [ADR-0054](0054-automatic-reviewed-main-publication.md).
+
 ## Date
 
 2026-08-31

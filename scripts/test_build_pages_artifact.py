@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -32,7 +33,39 @@ def require(condition: bool, message: str) -> None:
         raise AssertionError(message)
 
 
+def check_search_dependency_versions() -> None:
+    with TemporaryDirectory(prefix="pages-cache-fixture-") as temporary:
+        source = Path(temporary)
+        site = source / "site"
+        site.mkdir()
+        for name in build_pages_artifact.VERSIONED_SITE_ASSETS:
+            (site / name).write_text(f"fixture {name}\n", encoding="utf-8")
+        app_source = "script.src = 'search-index.js?v=fixture';\n"
+        (site / "app.js").write_text(app_source, encoding="utf-8")
+        entry = '<script src="app.js?v=fixture"></script>'
+
+        with patch.object(build_pages_artifact, "ROOT", source):
+            before = build_pages_artifact.asset_versions()
+            before_entry = build_pages_artifact.versioned_asset_references(entry, before)
+            (site / "search-index.js").write_text("updated search content\n", encoding="utf-8")
+            after = build_pages_artifact.asset_versions()
+            after_entry = build_pages_artifact.versioned_asset_references(entry, after)
+            published_app = build_pages_artifact.versioned_asset_references(app_source, after)
+
+        require(before_entry != after_entry, "search-only edits must refresh the cached app URL")
+        require(before["styles.css"] == after["styles.css"], "search-only edits changed an unrelated asset URL")
+        require(
+            after["app.js"] == hashlib.sha256(published_app.encode("utf-8")).hexdigest()[:16],
+            "app URL fingerprint must describe its published bytes, including the search dependency",
+        )
+        require(
+            f"search-index.js?v={after['search-index.js']}" in published_app,
+            "published app does not load the updated search index",
+        )
+
+
 def main() -> int:
+    check_search_dependency_versions()
     config = load_seo_config()
     robots, sitemap = seo_files(config)
     root = ET.fromstring(sitemap)
@@ -171,7 +204,7 @@ def main() -> int:
             expected_link = f"{source.name}/outside-link.txt"
             require(source_symlinks([source]) == [expected_link], "published source symlink was not found")
 
-    print(f"PAGES_ARTIFACT_TESTS_OK fixtures=13 secret-patterns=3 symlink=guarded sitemap={len(urls)}")
+    print(f"PAGES_ARTIFACT_TESTS_OK fixtures=14 secret-patterns=3 symlink=guarded sitemap={len(urls)}")
     return 0
 
 

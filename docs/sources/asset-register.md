@@ -17,6 +17,15 @@
 
 ## 来源清单
 
+**2026-12-11 publication reference update:**
+`docs/adr/0054-automatic-reviewed-main-publication.md` records first-party
+GitHub API references, Hugging Face package metadata, access dates, scope,
+owner, and next review. Publication scripts, regression fixtures, and the
+recovery receipt are original project work. External material remains
+`reference-only`; no vendor prose, implementation, credential, or private
+deployment configuration is redistributed. A locally checked CLI help page
+does not establish a successful provider upload.
+
 **2026-12-11 maintenance reference update:**
 `docs/research/platform-source-recheck-2026-12-11.md` and
 `docs/research/codex-maintenance-source-recheck-2026-12-11.md` contain original
@@ -334,6 +343,8 @@ Field Guide 原创主线
 | S183 | PESA v1.5, Ruiming Zhao / Prysai Lab, [DOI 10.5281/zenodo.24722272](https://doi.org/10.5281/zenodo.24722272), updated 2026-12-01; source inspected 2026-12-12 | Related-party preprint on cross-device task identity, bounded context and state handoff; bibliographic/version receipts and limits in `docs/research/piko-agent-papers-evidence-review-2026-12-12.md` | Original critical synthesis and fictional handoff exercise in Chapters 4 and 15; analytical accounting and offline replay are distinguished from human or live A/B evidence | CC BY 4.0 reported by the paper and Zenodo record; author, title, version, DOI and original links attributed. Project-authored teaching prose is a modified synthesis, not copied text; figures, software, snapshots and marks are not bundled | Same organization maintains this Playbook and the reference system. No independent replication, learner outcome, deployment, universal cost saving or paper-taxonomy adoption is claimed |
 | S184 | Can a Personal Agent Actually Forget? (MFPM) v1.1, Ruiming Zhao / Prysai Lab, [DOI 10.5281/zenodo.24722296](https://doi.org/10.5281/zenodo.24722296), 2026-12-01; source inspected 2026-12-12 | Related-party preprint on resurrection vectors, causal deletion barriers and provenance; source receipts and prototype/availability limits in the linked evidence review | Original deletion/reintroduction and stale-state exercises in Chapters 9 and 15, plus denominator/active-recall guidance in Chapter 19; no claims of erasing model weights or all derived execution state | CC BY 4.0 reported by the paper and Zenodo record; named attribution and DOI retained. Teaching prose is original modified synthesis; no paper figures, implementation code or benchmark dataset is distributed | 0/6,000 protocol runs is not 0/30,000 for all architectures or a proof of universal forgetting; hybrid recall and F4 remain evaluated prototypes in the cited version; no local reproduction claimed |
 | S185 | Delegation Without Approval (RFD) v1.0, Ruiming Zhao / Prysai Lab, [DOI 10.5281/zenodo.24729210](https://doi.org/10.5281/zenodo.24729210), 2026-12-01; source inspected 2026-12-12 | Related-party preprint on reversible writes, dispatch holds, bounded impact, abstention and review; source receipts and residual risks in the linked evidence review | Original action/recovery classification and evaluation examples in Chapters 9, 15 and 19, with a fictional delegation contract in Chapter 21; modeled human effort is separated from actual observations | CC BY 4.0 reported by the paper and Zenodo record; named attribution and DOI retained. Original teaching synthesis only; no external code, data, figures, product marks or installer distributed | Deterministic workload and modeled fatigue do not establish a longitudinal human trial; messages already delivered are not undone by restoring a database; the paper grants no authority and changes no project approval rule |
+
+| S182 | `docs/research/plain-language-tooling-review-2026-12-11.md`, `docs/quality/plain-language-audit-2026-12-12.md`, `docs/governance/plain-language-style.json`, and `scripts/audit_plain_language.py` | Four public GitHub repositories inspected 2026-12-11: blader/humanizer, op7418/Humanizer-zh, fengyiqicoder/shuorenhua, aimerge-studio/native-localization-review; exact revisions and links in the source review | Reference-only inspection informed an original read-only Markdown audit and a bounded multilingual editorial pilot. No external skill text, code, persona, example, installer, or linked asset is redistributed; no upstream commands were run | Root MIT notices observed for the four pinned snapshots; nested and linked assets may have separate terms. Project-authored documentation and wording follow the project content license; original audit code follows the project code license | Heuristic signals and AI editorial decisions do not establish human authorship, native fluency, full translation accuracy, learner outcomes, or release readiness; independent human language review remains pending |
 
 ## 融合状态定义
 

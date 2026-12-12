@@ -7,6 +7,7 @@ the project can honestly claim.
 
 - [Skill quality standard](skill-quality-standard.md)
 - [December documentation maintenance audit](maintenance-content-audit-2026-12-11.md) — scoped source corrections, overdue-review inventory, and remaining evidence boundaries
+- [December publication recovery](publication-sync-recovery-2026-12-11.md) — separate Docs/Pages repairs, current-main artifact checks, and automatic publication policy
 - [Evaluation framework](evaluation-framework.md)
 - [Current-state review](current-state-review-2026-08-09.md)
 - [September public baseline and maintenance review](public-baseline-and-maintenance-review-2026-09-10.md) — historical public `main` evidence and remaining blockers at that date
@@ -82,3 +83,5 @@ Authoritative fact URLs have a separate weekly, report-only audit governed by
 network observations back to claim IDs and categorizes failures. HTTP success
 does not refresh claim semantics or close Q-007; the staged rollout must first
 accumulate evidence about false positives and retry behavior.
+
+- [Plain-language audit and eight-language route review](plain-language-audit-2026-12-12.md) — Reader-wide heuristic triage and one route reviewed across eight languages; AI-assisted candidates with human language review pending.

@@ -154,3 +154,5 @@ than active work instructions:
 
 - [AI contribution candidates (2026-08-09)](github-ai-contribution-candidates-2026-08-09.md)
 - [AI contribution candidates (2026-08-10)](github-ai-contribution-candidates-2026-08-10.md)
+
+- [Plain-language tooling source review](plain-language-tooling-review-2026-12-11.md) — four pinned GitHub references, license observations, and a Markdown-specific review boundary.
