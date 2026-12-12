@@ -2412,9 +2412,9 @@
           "content_status": "candidate",
           "translation_status": "in-progress",
           "translated_from": "EN",
-          "source_revision": "worktree-2026-08-16",
+          "source_revision": "7521e757ab5e0f400ee1f362e52bf8c76e4dc28f",
           "coverage": "full",
-          "reason": "Simplified Chinese source exists; independent language review remains pending."
+          "reason": "The agent-research case and introduction follow the cited English commit (PR #113); the rest of the chapter still needs source alignment. Independent language review remains pending."
         },
         "ES": {
           "path": "book/chapters/15-research-track-ES.md",
