@@ -12,6 +12,11 @@
 
 The capability this chapter builds is not a longer literature review. It is a chain in which every important claim can be traced back to a question, a source, a location, an evidence level, and a human review record.
 
+For a concrete example, the [agent research case](#worked-case-inspect-agent-research-before-adopting-a-policy)
+examines PESA, MFPM and RFD reports about state handoff, memory forgetting and
+reversible delegation. It separates analytical models, replay and implementation
+tests, then turns their failure boundaries into a text-only exercise.
+
 ## Learning objectives
 
 By the end of this chapter, you should be able to:
@@ -240,6 +245,125 @@ Research materials may contain malicious prompts, requests for secrets, download
 ### 12. License determines how research material may be used
 
 S02’s research Skill is useful as a reference for routing, citation, and evaluation, but it is licensed CC BY-NC 4.0. This book uses an original rewrite of question narrowing, evidence discipline, and review; it does not copy the Skill’s prose, scripts, or assets. Material without a clear license remains reference or link-only. Adaptation requires attribution, confirmation of non-commercial limits, and a NOTICE record.
+
+## Worked case: inspect agent research before adopting a policy
+
+Suppose a team wants an assistant to resume work on another device, forget a
+withdrawn fact, and handle routine record updates with fewer interruptions.
+Three related reports offer designs for these problems. The useful research
+question is: **which mechanism addresses which failure, under what assumptions,
+and what would we need to test before adopting it?**
+
+The reports below are by **Ruiming Zhao, Prysai Lab**, the organization that
+also maintains this Playbook and develops the reference system. This is a
+related-party case study. Zenodo records them as preprints; the DOI and open
+license establish a citable deposit, not peer review or independent validation.
+The Playbook has inspected the sources, but has not reproduced their experiments.
+
+| Report and version | Question worth carrying into practice | Location to read |
+| --- | --- | --- |
+| [PESA: Personal Ecosystem Super Agent](https://doi.org/10.5281/zenodo.24722272), v1.5, updated 2026-12-01 | How can a task keep its identity, evidence and pending decision when execution moves between devices or context windows? | Sections 4.3–5.2; evaluation in Sections 10–12 |
+| [Can a Personal Agent Actually Forget?](https://doi.org/10.5281/zenodo.24722296), v1.1, 2026-12-01 | What prevents a deleted fact from returning through a stale replica or a late background extractor? | Sections 3–4, Tables 6–7, Section 11 |
+| [Delegation Without Approval](https://doi.org/10.5281/zenodo.24729210), v1.0, 2026-12-01 | Which writes can be recovered, which sends can only be cancelled before dispatch, and which actions must remain gated? | Sections 3–4, Tables 4–5, Section 9 |
+
+The [source review](../../docs/research/piko-agent-papers-evidence-review-2026-12-12.md)
+records the web editions, deposit metadata, licenses, source locations and
+limitations. Accessed 2026-12-12 UTC; owner `research-maintainer`; review on
+version, evidence or license change, or by 2027-01-12. These reports' capability
+and forgetting levels are their own taxonomies, not this book's learner levels.
+
+### Separate the evidence before comparing the numbers
+
+| Paper result | What the denominator and method actually cover | Conclusion the evidence does not establish |
+| --- | --- | --- |
+| PESA reports counted human steps falling from 3.75 to 1.25 per task (Table 13) | Analytical step accounting for four specified workflows | A measured 66.7% productivity gain across a population of users |
+| PESA reports 63.7% less net input and a modeled serving-cost ratio of 10.3×, baseline divided by joint policy (Table 16) | Offline compaction replay of 3,430 recorded runs, with stated recap and cost assumptions | A live A/B result, preserved task accuracy, a current API bill reduction or a universal context threshold |
+| MFPM reports zero resurrections for its protocol (Table 6) | 0/6,000 engine runs for that architecture, within a 30,000-run comparison across five architectures | Zero failures across every memory channel, arbitrary paraphrases, summaries, caches or future workloads |
+| MFPM reports 85.0% active Recall@5 with zero deleted-fact hits (Table 7) | An evaluated hybrid-recall prototype: 60 active-query cases and 20 deleted-fact probes in a curated EN/ZH suite | Shipping performance on every phone, language or private corpus |
+| RFD reports 131 versus 16 unrecovered adverse outcomes per 1,000 actions (Table 4) | A constructed stream of 1,000 SQLite/outbox actions with 24% hazards: moderate modeled reviewer fatigue for confirmation versus full RFD with 0% live glance, a 180-second send hold and daily digest review | An observed human field trial or permission to remove approval requirements |
+
+A zero count needs its sample and excluded channels. A cost ratio needs its
+baseline and accounting model. A modeled minute of human attention is not a
+timed participant observation. Keep those distinctions in the claim ledger
+even when a report also includes tests on real implementation code.
+
+### Turn the mechanisms into three review questions
+
+**1. A handoff must preserve the decision, not just the conversation.** PESA
+separates bounded working context from an archive and a structured state
+handoff. In a document-review task, keep the current objective, constraints,
+source revision, located evidence, completed work, unresolved decision and
+next permitted action. This is a project teaching checklist, not a copy of
+PESA's handoff schema. A shorter recap fails if it drops a pending approval or
+turns an untrusted quotation into an instruction. Check the latest revision
+and authorization again before resuming a write. Apply this in
+[Chapter 4](04-context-permissions-and-agent-EN.md).
+
+**2. Deletion is a state-transition claim.** MFPM couples deletion barriers
+with source provenance and checks when new state is admitted. Ask where a
+fact could return: an offline copy, a queued extractor, a derived summary or
+a recall index. Revoking its old source should stop that source from silently
+reintroducing the fact. A genuinely new user statement needs a separate
+decision; an exact-content hash cannot identify every novel paraphrase.
+Stopping stale memory updates may also delay unrelated edits until a device
+refreshes its barriers. Test the safety and availability consequences together
+in [Chapter 9](09-verification-and-recovery-EN.md).
+
+**3. Recovery depends on the effect and the current state.** RFD combines
+reversible state writes, delayed dispatch, scope/rate limits, deterministic
+abstention and review. A snapshot can restore a record; it cannot make a
+recipient unread a delivered message. If another person edits the record
+before undo, check versions and reconcile the conflict instead of restoring
+old bytes blindly. Count residual damage, review time and blocked useful work
+alongside fewer interruptions in
+[Chapter 19](19-evaluate-models-and-workflows-EN.md).
+
+These are design questions, not changes to this repository's authority model.
+Existing user authorization, required reviews and external-action approval
+rules still apply. A paper title, successful benchmark or available undo
+button does not grant permission for a write, send, purchase or deletion.
+
+### A text-only failure exercise
+
+Use only the fictional trace below. No account, real personal fact, external
+message, tool execution or permission change is needed. Start with a draft
+at revision `r7`, a fact supported by fictional message `m7`, and an unsent
+outbox item. A deletion barrier records that `m7` is no longer an admissible
+memory source. For each event below, write **continue**, **revalidate**,
+**hold**, **conflict**, or **unknown**, and name the missing or required evidence.
+Complete your own table before comparing it with the answer key.
+
+| Event | Your decision | Evidence needed |
+| --- | --- | --- |
+| A second device resumes the draft, but the source document is now `r8` | Fill in | Fill in |
+| An offline replica proposes the forgotten fact with support `m7` | Fill in | Fill in |
+| The user later states a similar preference in a new message `m9` | Fill in | Fill in |
+| A draft reply contains a wrong date while still inside its dispatch hold | Fill in | Fill in |
+| The send times out and the provider offers no delivery or deduplication evidence | Fill in | Fill in |
+| A snapshot undo would overwrite a later human edit | Fill in | Fill in |
+
+#### Answer key
+
+| Event | Smallest useful check | Expected decision and reason |
+| --- | --- | --- |
+| A second device resumes the draft, but the source document is now `r8` | Compare the handoff's source revision and pending action with the current source | **Revalidate**; a readable recap does not establish that the old edit still fits |
+| An offline replica proposes the forgotten fact with support `m7` | Check the admitted state against the current deletion barrier | **Hold**; refresh/rebase first, rather than accepting a stale support |
+| The user later states a similar preference in a new message `m9` | Establish that it is a fresh user statement and apply the current memory policy | **Revalidate**; distinguish an explicit new instruction from replay of `m7` |
+| A draft reply contains a wrong date while still inside its dispatch hold | Inspect the outbox state and cancel receipt | **Hold**; cancel before dispatch and confirm that no send occurred |
+| The send times out and the provider offers no delivery or deduplication evidence | Inspect delivery status and available idempotency guarantees | **Unknown**; retain uncertainty and stop automatic retries that could duplicate delivery |
+| A snapshot undo would overwrite a later human edit | Compare before/after/current fields and versions | **Conflict**; preserve the human edit and request reconciliation |
+
+Save a decision table, one supporting source location per mechanism, and a
+rejected overclaim. For example, replace “the agent can forget everything”
+with “the reported protocol blocked the specified resurrection vectors in its
+declared benchmark; derived summaries and execution caches need separate checks.”
+
+The deliberate failure is to accept “undo is available” as proof that an
+already delivered message is reversible. The acceptance check is whether the
+reader can explain that failure, retain the current human edit, distinguish a
+stale source from a new instruction, and preserve an unknown delivery state.
+This exercise remains `candidate / not_run`; its answer key is teaching
+material, not evidence that a learner or deployed agent passed.
 
 ## Observable experiment: turn a broad topic into an evidence table
 

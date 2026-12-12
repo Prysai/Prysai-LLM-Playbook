@@ -52,6 +52,46 @@ current task. Do not pour an entire repository and every old conversation
 into an Agent and call that context engineering. The useful question is:
 which input is needed at this point, and what action must it not authorize?
 
+### Preserve authority when you shorten a task's context
+
+A long transcript is expensive to reread, but a short recap can omit the one
+condition that makes the next action safe. The PESA report's bounded-context
+handoff design gives a useful review question: **what must survive when work
+resumes elsewhere?** Its paper-specific evaluation is examined in the
+[research case](15-research-track-EN.md#worked-case-inspect-agent-research-before-adopting-a-policy).
+
+For a fictional document edit, make a small handoff card:
+
+```text
+Goal: correct one date in the draft.
+Source: document r7; evidence at paragraph 3.
+Allowed action: propose a one-line diff; publishing is not authorized.
+Completed: located the date; no write performed.
+Open decision: owner must approve the proposed replacement.
+Resume check: reopen current source and compare its revision with r7.
+Stop: source changed, evidence missing, or requested action exceeds the grant.
+```
+
+This is an original practice card, not a runtime or memory schema. Keep the
+full evidence separately, and label archived external text as untrusted data.
+Retrieve the needed passage when a decision depends on it; do not promote a
+recap's confident wording above the source or current user instruction.
+
+Now change the source to `r8` or withdraw permission to propose the edit. The
+correct response is to revalidate the draft or stop at the permission boundary.
+A well-formed handoff does not renew an expired grant. Judge context reduction
+by preserved constraints and recoverable evidence, as well as length or cost.
+
+Also check whether the recap leaves room for the next step. PESA's Table 16
+reports repeated compaction in 1,047 of 3,430 replayed runs under its
+compaction-only 16K/12K policy: the reset prefix already exceeded the trigger.
+For your own policy, count the retained instructions, recap, retrieved evidence
+and expected next-step input before choosing a trigger. If the reset context
+still triggers compaction, reduce or retrieve the necessary material and
+recheck the budget. Repeatedly summarizing the same oversized prefix cannot
+make progress. The paper's thresholds are replay settings; choose yours by
+testing constraint retention and task completion.
+
 ## 2. Trust is not binary
 
 Repository source, tests, and types are often useful project inputs. Generated

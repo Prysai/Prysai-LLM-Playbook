@@ -207,6 +207,41 @@ Other boundary cases include a validation command with no events for too long, o
 - Which tasks are covered by this result, and which tasks are outside its scope?
 - What single condition will the next round change, and who will review it?
 
+## Evaluate recovery and oversight as separate outcomes
+
+An agent can finish more tasks with fewer prompts while causing more damage.
+It can also achieve a zero failure count by blocking every useful task. The
+[PESA, MFPM and RFD research case](15-research-track-EN.md#worked-case-inspect-agent-research-before-adopting-a-policy)
+shows why the comparison card needs more than completion rate or approval count.
+The reports provide design examples, not a model ranking or a new result from
+this Playbook.
+
+| Dimension | Record on the same frozen task set | Countermeasure against a misleading score |
+| --- | --- | --- |
+| Context cost | Input, recap and retrieved-evidence tokens; latency; price/model basis | Check whether source citations, constraints and task quality survived compaction |
+| Forgetting | Deleted-fact resurfacing and active-fact recall, each with its own denominator | Include stale replicas and late extractors; report blocked benign edits too |
+| Residual damage | Unrecovered adverse outcomes per 1,000 candidate actions | Also report executed, blocked, undone and cancelled counts; retain harmful effects that a snapshot cannot reverse |
+| Human effort | Observed review minutes, interruptions and reconciliation work | Label modeled review time separately; fewer clicks alone do not establish less effort |
+| Recovery | Undo success, conflicts with later edits, duplicate or unknown delivery | Measure the post-recovery state and preserve unresolved failures |
+
+For example, suppose an **invented teaching workload** has 200 candidate
+actions, with three adverse outcomes still unrecovered at the declared cutoff.
+The rate is `1000 * 3 / 200 = 15` per 1,000 candidate actions. It is not
+`3 / executed_actions` unless you explicitly define a different metric.
+Report severity, transient exposure and useful-work coverage alongside the
+rate: one leaked credential and one wrong label are not equivalent harms.
+
+Before calling a result an improvement, freeze the hazard mix, held-back
+tasks, authorization, model, data, review policy and recovery cutoff. Compare
+the full workflow with a baseline and with one safeguard removed. Vary review
+compliance and stale-state frequency; otherwise an apparently strong result
+may depend on a reviewer who always catches the error or always reads a digest.
+
+An offline replay can check accounting under its assumptions, but it does not
+measure real human attention or establish live answer quality. A later human
+study needs separately authorized participants and observations. This teaching
+example changes no permissions and supplies no measured productivity claim.
+
 ## Boundaries and common mistakes
 
 - One demonstration cannot establish general performance, cost, or “best value.”
