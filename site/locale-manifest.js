@@ -2278,7 +2278,7 @@ window.CODEX_LOCALE_MANIFEST = {
           "content_status": "candidate",
           "translation_status": "in-progress",
           "coverage": "full",
-          "source_revision": "worktree-2026-08-16",
+          "source_revision": "7521e757ab5e0f400ee1f362e52bf8c76e4dc28f",
           "explicit_anchors": []
         },
         "es": {
