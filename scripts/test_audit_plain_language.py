@@ -32,6 +32,13 @@ It is worth noting that this is the only prose signal.
     assert blocks[-1] == (16, "It is worth noting that this is the only prose signal.")
     assert "https://" not in blocks[0][1] and "worth noting" not in blocks[0][1]
     assert prose_blocks("~~~md\nIt is worth noting that fenced Markdown is an example.\n~~~") == []
+    front_matter = "<!-- content_id: fictional -->\n\n---\ntitle: " + "x" * 1000 + "\n---\n\nActual prose."
+    assert prose_blocks(front_matter) == [(7, "Actual prose.")], "identity-prefixed front matter leaked into prose"
+    after_title = "<!-- content_id: fictional -->\n\n# Lab title\n\n---\nid: fixture\ngoal: " + "x" * 1000 + "\n---\n\nActual prose."
+    assert prose_blocks(after_title) == [(10, "Actual prose.")], "lab contract below its title leaked into prose"
+    items = "\n".join("- " + "a" * 300 for _ in range(4))
+    assert len(prose_blocks(items)) == 4, "distinct list items were merged into a fake dense paragraph"
+    assert prose_blocks("1. First line\n   continuation\n2. Second item") == [(1, "First line continuation"), (3, "Second item")]
 
     with TemporaryDirectory() as temporary:
         root = Path(temporary)

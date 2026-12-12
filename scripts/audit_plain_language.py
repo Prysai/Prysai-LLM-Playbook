@@ -62,6 +62,7 @@ def prose_blocks(text: str) -> list[tuple[int, str]]:
     fence = None
     metadata = False
     comment = False
+    seen_content = False
 
     def flush() -> None:
         if paragraph:
@@ -70,9 +71,6 @@ def prose_blocks(text: str) -> list[tuple[int, str]]:
 
     for number, line in enumerate(text.splitlines(), 1):
         stripped = line.strip()
-        if number == 1 and stripped == "---":
-            metadata = True
-            continue
         if metadata:
             if stripped in {"---", "..."}:
                 metadata = False
@@ -81,6 +79,15 @@ def prose_blocks(text: str) -> list[tuple[int, str]]:
             flush()
             comment = "-->" not in line
             continue
+        if not seen_content and stripped.startswith("#"):
+            continue
+        if not seen_content and not stripped:
+            continue
+        if not seen_content and stripped == "---":
+            metadata = True
+            seen_content = True
+            continue
+        seen_content = True
         fence_match = re.match(r"^\s*(`{3,}|~{3,})", line)
         if fence_match:
             flush()
@@ -93,7 +100,10 @@ def prose_blocks(text: str) -> list[tuple[int, str]]:
         if fence or not stripped or line.startswith(("    ", "\t")) or stripped.startswith((">", "|", "#", "<")):
             flush()
             continue
-        clean = re.sub(r"`+[^`]*`+", "", line)
+        item = re.match(r"^\s{0,3}(?:[-+*]|\d+[.)])\s+(.*)", line)
+        if item:
+            flush()
+        clean = re.sub(r"`+[^`]*`+", "", item.group(1) if item else line)
         clean = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", clean)
         clean = re.sub(r"https?://\S+", "", clean).strip()
         if not paragraph:

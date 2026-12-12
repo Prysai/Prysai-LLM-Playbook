@@ -9,26 +9,32 @@
 The baseline is `c6f33bbe7735d346c3f39912a1f8b1add6cb7db3`.
 The read-only [prose audit](../../scripts/audit_plain_language.py) scanned all
 790 unique existing Reader Markdown files declared in the locale manifest.
-It found 435 signals for inspection. These are possible stock openings,
-dense paragraphs, or English residue, not 435 confirmed defects. Different
+It found 25 dense-paragraph signals for inspection; the stock-opening and
+possible-English-residue rules found no matches. These are review hints,
+not 25 confirmed defects. Different
 locale thresholds make the totals unsuitable for ranking language quality.
 Headings, tables, code, comments, and quoted teaching examples are excluded;
 this is not a full semantic or factual audit of the repository.
 
 | Locale | Documents | Prose blocks | Review signals |
 | --- | ---: | ---: | ---: |
-| English | 104 | 3,117 | 77 |
-| Simplified Chinese | 98 | 2,559 | 48 |
-| Spanish | 98 | 2,131 | 41 |
-| Japanese | 98 | 2,406 | 111 |
-| Korean | 98 | 2,190 | 13 |
-| German | 98 | 2,082 | 42 |
-| Traditional Chinese (Taiwan) | 98 | 2,560 | 48 |
-| French | 98 | 2,399 | 55 |
+| English | 104 | 5,489 | 3 |
+| Simplified Chinese | 98 | 4,528 | 2 |
+| Spanish | 98 | 3,595 | 1 |
+| Japanese | 98 | 4,184 | 14 |
+| Korean | 98 | 3,728 | 0 |
+| German | 98 | 3,497 | 1 |
+| Traditional Chinese (Taiwan) | 98 | 4,532 | 2 |
+| French | 98 | 4,079 | 2 |
 
 The clean-baseline scan was repeated after restoring the seven task-owned
 route edits from verified saved candidates. The original source bytes were
-not rewritten by the scanner. Reproduce the complete path/line findings with:
+not rewritten by the scanner. The [baseline findings inventory](native-language/plain-language-triage-2026-12-12.json)
+keeps the paths, lines, excerpts, and triage boundary. An initial parser merged
+adjacent list items and included identity/title-prefixed YAML metadata, inflating
+its count to 435. Both parser issues were corrected with regression fixtures;
+that preliminary count is superseded, not an improvement in document quality.
+Reproduce the complete findings with:
 
 ```powershell
 python -X utf8 scripts/audit_plain_language.py --json
@@ -125,7 +131,8 @@ registry, locale matrix, and localized learning-contract checks. Locale
 manifest and search-index generators were rerun and passed `--check` without
 changing their outputs. The temporary Pages build passed. The unified test
 runner passed 53 processes (52 focused script suites plus unittest discovery),
-including the new read-only prose-audit tests. The optional archive audit
+including the new read-only prose-audit tests. Additional regression cases
+protect identity/title-prefixed YAML and separate list items. The optional archive audit
 returned incomplete `not_configured`, as disclosed above.
 
 Each locale slice reruns its focused contracts and both generators before
@@ -135,4 +142,20 @@ submission. Public CI and human review remain distinct from these local checks.
 
 The tooling/audit work and seven locale changes are submitted separately.
 Each locale PR contains only this content identity and one target language.
-Review links are recorded here after PR creation.
+The common audit/tooling change is [PR #105](https://github.com/Prysai/Prysai-LLM-Playbook/pull/105).
+The localized candidates are:
+
+| Locale | PR |
+| --- | --- |
+| Simplified Chinese | [#106](https://github.com/Prysai/Prysai-LLM-Playbook/pull/106) |
+| Spanish | [#107](https://github.com/Prysai/Prysai-LLM-Playbook/pull/107) |
+| Japanese | [#108](https://github.com/Prysai/Prysai-LLM-Playbook/pull/108) |
+| Korean | [#109](https://github.com/Prysai/Prysai-LLM-Playbook/pull/109) |
+| German | [#110](https://github.com/Prysai/Prysai-LLM-Playbook/pull/110) |
+| Traditional Chinese (Taiwan) | [#111](https://github.com/Prysai/Prysai-LLM-Playbook/pull/111) |
+| French | [#112](https://github.com/Prysai/Prysai-LLM-Playbook/pull/112) |
+
+Each source change also regenerates the shared search index. After merging a
+locale slice, refresh the remaining slices from main and rerun both generators
+if Git reports a generated-file conflict. Do not hand-merge generated excerpts.
+No slice is merged or declared independently language-reviewed by this report.
